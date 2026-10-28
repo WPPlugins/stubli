@@ -1,0 +1,5173 @@
+# Copyright (C) 2026 Celestine Tan
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Stubli 0.41.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stubli\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-28T11:18:15+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: stubli\n"
+
+#. Plugin Name of the plugin
+#: wordgram.php
+#: includes/class-admin.php:34
+#: includes/class-admin.php:68
+#: includes/class-app.php:96
+#: includes/class-app.php:284
+#: assets/app/app.js:98
+#: assets/app/app.js:99
+#: assets/app/app.js:500
+msgid "Stubli"
+msgstr ""
+
+#. Description of the plugin
+#: wordgram.php
+msgid "Turns a WordPress site into a cosy, familiar photo-sharing home: a public profile with collections, a journal and a guest book, a private reader for the Stubli sites you follow, and comments between sites via Webmention."
+msgstr ""
+
+#. Author of the plugin
+#: wordgram.php
+msgid "Celestine Tan"
+msgstr ""
+
+#: includes/class-act.php:33
+msgid "From your Stubli"
+msgstr ""
+
+#: includes/class-act.php:84
+msgid "Nothing to do here"
+msgstr ""
+
+#: includes/class-act.php:85
+msgid "This link is missing the page it's about. Go back and try the button again."
+msgstr ""
+
+#: includes/class-act.php:87
+msgid "You're following each other"
+msgstr ""
+
+#: includes/class-act.php:87
+msgid "You're following them"
+msgstr ""
+
+#: includes/class-act.php:87
+msgid "Letter sent"
+msgstr ""
+
+#: includes/class-act.php:87
+msgid "Sent"
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:92
+msgid "New photos from %s will show in your feed, and yours in theirs."
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:95
+msgid "New photos from %s will show in your feed. Their site couldn't follow you back just now; they can follow you from your page."
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:98
+msgid "New photos from %s will show in your feed."
+msgstr ""
+
+#: includes/class-act.php:100
+msgid "They're taking a break, so Stubli will keep sending it and it shows once they're back."
+msgstr ""
+
+#: includes/class-act.php:102
+msgid "If they follow you, it shows right away. Otherwise it waits for their OK."
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:106
+msgid "Back to %s"
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:112
+msgid "Follow each other with %s?"
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:115
+msgid "Follow %s?"
+msgstr ""
+
+#. translators: %s: site
+#. translators: %s: name
+#: includes/class-act.php:118
+#: look/inc/views.php:889
+msgid "Sign %s's guest book"
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:121
+msgid "Write to %s"
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:124
+#: assets/app/app.js:1829
+msgid "Comment on %s"
+msgstr ""
+
+#: includes/class-act.php:133
+msgid "A private letter: only they see it. If they follow you, it arrives straight away; otherwise it waits for their OK."
+msgstr ""
+
+#. translators: %s: site
+#: includes/class-act.php:136
+msgid "You'll follow %s, and their site will follow you back. Either of you can stop following any time."
+msgstr ""
+
+#: includes/class-act.php:153
+msgid "Your message"
+msgstr ""
+
+#: includes/class-act.php:153
+#: assets/app/app.js:1065
+msgid "Your letter"
+msgstr ""
+
+#: includes/class-act.php:153
+#: assets/app/app.js:1622
+msgid "Your comment"
+msgstr ""
+
+#: includes/class-act.php:157
+msgid "It's saved on your own site too, and you can delete it any time."
+msgstr ""
+
+#: includes/class-act.php:160
+msgid "Follow each other"
+msgstr ""
+
+#: includes/class-act.php:160
+#: look/inc/views.php:188
+#: assets/app/app.js:1462
+#: assets/app/app.js:1474
+#: assets/app/app.js:1478
+#: assets/app/app.js:1711
+#: assets/app/app.js:1740
+#: assets/app/app.js:2090
+msgid "Follow"
+msgstr ""
+
+#: includes/class-act.php:160
+#: look/inc/views.php:803
+msgid "Sign the guest book"
+msgstr ""
+
+#: includes/class-act.php:160
+msgid "Send letter"
+msgstr ""
+
+#: includes/class-act.php:160
+msgid "Send comment"
+msgstr ""
+
+#: includes/class-act.php:172
+#: includes/class-hostcheck.php:223
+msgid "Only the site owner can do this."
+msgstr ""
+
+#: includes/class-act.php:204
+msgid "Write something first."
+msgstr ""
+
+#: includes/class-admin.php:44
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:70
+#: assets/app/app.js:1368
+msgid "Saved."
+msgstr ""
+
+#: includes/class-admin.php:76
+msgid "Webmention is on. Comments can now travel between sites."
+msgstr ""
+
+#: includes/class-admin.php:79
+msgid "One piece is missing"
+msgstr ""
+
+#: includes/class-admin.php:79
+msgid "Comments and guest book entries travel between sites with the free Webmention plugin from WordPress.org."
+msgstr ""
+
+#. translators: %s: link to the Plugins screen
+#: includes/class-admin.php:81
+msgid "That didn't work here. You can add it yourself: %s."
+msgstr ""
+
+#. translators: %s: link to the Plugins screen
+#: includes/class-admin.php:81
+msgid "open Webmention in Plugins"
+msgstr ""
+
+#: includes/class-admin.php:86
+msgid "Switch on Webmention"
+msgstr ""
+
+#: includes/class-admin.php:86
+msgid "Add Webmention"
+msgstr ""
+
+#: includes/class-admin.php:93
+#: assets/app/app.js:1842
+msgid "Look"
+msgstr ""
+
+#: includes/class-admin.php:97
+#: includes/class-admin.php:99
+msgid "Stubli look"
+msgstr ""
+
+#: includes/class-admin.php:97
+msgid "Your site uses the Stubli theme."
+msgstr ""
+
+#: includes/class-admin.php:99
+msgid "Show your site in the Stubli design (recommended). Turn off to keep your current theme."
+msgstr ""
+
+#: includes/class-admin.php:101
+msgid "Made with Stubli"
+msgstr ""
+
+#: includes/class-admin.php:101
+msgid "Show a small \"Made with Stubli · Make your own\" line below your photos and in your footer, so visitors can find out how to get their own. Off unless you turn it on."
+msgstr ""
+
+#: includes/class-admin.php:104
+#: look/inc/views.php:440
+msgid "Privacy"
+msgstr ""
+
+#: includes/class-admin.php:107
+msgid "Search engines"
+msgstr ""
+
+#: includes/class-admin.php:107
+msgid "Let Google and other search engines find this site"
+msgstr ""
+
+#: includes/class-admin.php:108
+msgid "AI crawlers"
+msgstr ""
+
+#: includes/class-admin.php:108
+msgid "Ask AI crawlers to stay away (a request respectable bots honour)"
+msgstr ""
+
+#: includes/class-admin.php:111
+msgid "Comments and guest book"
+msgstr ""
+
+#: includes/class-admin.php:113
+msgid "Take a break"
+msgstr ""
+
+#: includes/class-admin.php:113
+msgid "Pause comments and the guest book. Nothing is deleted."
+msgstr ""
+
+#: includes/class-admin.php:115
+msgid "Who can comment and sign"
+msgstr ""
+
+#: includes/class-admin.php:117
+msgid "People you follow and people they follow show straight away; everyone else waits for your OK"
+msgstr ""
+
+#: includes/class-admin.php:118
+msgid "Only people you follow show straight away"
+msgstr ""
+
+#: includes/class-admin.php:122
+msgid "Your profile"
+msgstr ""
+
+#: includes/class-admin.php:125
+#: assets/app/app.js:904
+#: assets/app/app.js:2068
+msgid "Pronouns"
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "Optional, shown next to your name. Leave empty to show nothing."
+msgstr ""
+
+#: includes/class-admin.php:129
+msgid "Bio"
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "A few lines about you, shown on your profile card. Links go in My links below."
+msgstr ""
+
+#: includes/class-admin.php:133
+#: look/inc/views.php:849
+msgid "My links"
+msgstr ""
+
+#: includes/class-admin.php:134
+msgid "One per line: a name, a | and the address. Shown in your Links tab."
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Only the site owner can change these settings."
+msgstr ""
+
+#: includes/class-app.php:96
+msgid "The Stubli app is for the owner of this site."
+msgstr ""
+
+#: includes/class-app.php:112
+msgid "Stubli app"
+msgstr ""
+
+#: includes/class-app.php:166
+#: includes/class-archive.php:305
+#: includes/class-archive.php:385
+#: includes/class-arrange.php:48
+#: includes/class-posts.php:409
+#: look/inc/helpers.php:208
+#: look/inc/views.php:546
+#: assets/app/app.js:616
+#: assets/app/app.js:652
+#: assets/app/app.js:774
+#: assets/app/app.js:1263
+#: assets/app/app.js:1612
+msgid "Photos"
+msgstr ""
+
+#: includes/class-app.php:293
+#: look/inc/setup.php:53
+#: assets/app/app.js:876
+#: assets/app/app.js:881
+#: assets/app/app.js:893
+#: assets/app/app.js:1241
+#: assets/app/app.js:1246
+#: assets/app/app.js:1261
+#: assets/app/app.js:1560
+#: assets/app/app.js:2753
+msgid "Close"
+msgstr ""
+
+#: includes/class-app.php:295
+msgid "The Stubli app needs JavaScript."
+msgstr ""
+
+#: includes/class-archive.php:112
+msgid "This host can't make zip files, so the archive can't be built here. Ask your host to turn on PHP's Zip extension."
+msgstr ""
+
+#: includes/class-archive.php:185
+msgid "The archive couldn't be started. There may not be enough space on this host."
+msgstr ""
+
+#: includes/class-archive.php:213
+msgid "The archive was removed. Start again."
+msgstr ""
+
+#: includes/class-archive.php:220
+msgid "The archive couldn't be opened. Start again."
+msgstr ""
+
+#: includes/class-archive.php:237
+msgid "The archive couldn't be written. There may not be enough space on this host."
+msgstr ""
+
+#: includes/class-archive.php:248
+msgid "Only the site owner can download this."
+msgstr ""
+
+#: includes/class-archive.php:253
+msgid "The archive isn't ready, or it was removed after a day. Make a new one in the app: You → Settings and more → Yours to keep."
+msgstr ""
+
+#: includes/class-archive.php:306
+#: includes/class-archive.php:386
+#: look/inc/setup.php:186
+#: look/inc/views.php:254
+#: look/inc/views.php:518
+#: look/inc/views.php:760
+#: assets/app/app.js:2371
+msgid "Journal"
+msgstr ""
+
+#: includes/class-archive.php:307
+#: includes/class-archive.php:387
+#: includes/class-guestbook.php:47
+#: look/inc/views.php:255
+#: look/inc/views.php:794
+#: assets/app/app.js:620
+#: assets/app/app.js:1829
+#: assets/app/app.js:1882
+#: assets/app/app.js:1886
+msgid "Guest book"
+msgstr ""
+
+#: includes/class-archive.php:308
+#: includes/class-archive.php:388
+#: assets/app/app.js:495
+#: assets/app/app.js:1721
+msgid "People"
+msgstr ""
+
+#. translators: 1: site address, 2: date
+#: includes/class-archive.php:336
+msgid "Archive of %1$s, made on %2$s"
+msgstr ""
+
+#. translators: %s: content note
+#: includes/class-archive.php:346
+msgid "Content note: %s"
+msgstr ""
+
+#. translators: %s: content note
+#: includes/class-archive.php:346
+#: assets/app/app.js:576
+#: assets/app/app.js:1220
+#: assets/app/app.js:1254
+#: assets/app/app.js:1611
+msgid "Friends only"
+msgstr ""
+
+#. translators: %s: content note
+#: includes/class-archive.php:346
+#: includes/class-archive.php:363
+#: assets/app/app.js:2719
+#: assets/app/app.js:2724
+#: assets/app/app.js:2784
+msgid "Only me"
+msgstr ""
+
+#: includes/class-archive.php:350
+msgid "Online at the time"
+msgstr ""
+
+#: includes/class-archive.php:385
+msgid "No photos yet."
+msgstr ""
+
+#: includes/class-archive.php:386
+msgid "No journal entries."
+msgstr ""
+
+#: includes/class-archive.php:387
+msgid "No guest book entries."
+msgstr ""
+
+#: includes/class-archive.php:388
+msgid "People you follow"
+msgstr ""
+
+#: includes/class-archive.php:388
+msgid "You weren't following anyone."
+msgstr ""
+
+#. translators: 1: name, 2: site, 3: date, 4: photo posts, 5: journal entries
+#: includes/class-archive.php:422
+msgid ""
+"Your Stubli, yours to keep\n"
+"\n"
+"An archive of %1$s (%2$s), made on %3$s.\n"
+"\n"
+"index.html        Your photos, captions and comments. Open it in any browser; no internet needed.\n"
+"journal.html      Your journal entries, including the ones only you could see.\n"
+"guestbook.html    Your guest book.\n"
+"people.html       The people you followed.\n"
+"style.css         How these pages look.\n"
+"media/            Your original photos and videos, by month, with location already removed.\n"
+"data/stubli.json  Everything above as data, for other tools.\n"
+"\n"
+"Inside: %4$d photo posts and %5$d journal entries.\n"
+"\n"
+"To move to another WordPress site instead, use \"Move to another site\" in the Stubli app.\n"
+""
+msgstr ""
+
+#: includes/class-arrange.php:251
+msgid "That collection isn't here any more."
+msgstr ""
+
+#: includes/class-arrange.php:257
+#: assets/app/app.js:716
+#: assets/app/app.js:855
+msgid "Give the collection a name."
+msgstr ""
+
+#: includes/class-arrange.php:267
+msgid "You already have a collection with that name."
+msgstr ""
+
+#: includes/class-arrange.php:276
+msgid "That name didn't save. Try another one."
+msgstr ""
+
+#. translators: %d: how many
+#: includes/class-arrange.php:291
+msgid "Up to %d pinned posts per collection."
+msgstr ""
+
+#: includes/class-demo.php:200
+msgid "Demo · only in your browser"
+msgstr ""
+
+#: includes/class-demo.php:201
+msgid "Make your own Stubli"
+msgstr ""
+
+#: includes/class-demo.php:203
+msgid "Ana's friends are made up for this demo, so their Stublis don't open."
+msgstr ""
+
+#. translators: %d: number
+#: includes/class-digest.php:98
+msgid "%d comment is waiting for your OK"
+msgid_plural "%d comments are waiting for your OK"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number
+#: includes/class-digest.php:102
+msgid "%d new comment"
+msgid_plural "%d new comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number
+#: includes/class-digest.php:106
+msgid "%d new guest book entry"
+msgid_plural "%d new guest book entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1, 2: names
+#: includes/class-digest.php:111
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: 1: names, 2: number of other people
+#: includes/class-digest.php:114
+msgid "%1$s and %2$d other"
+msgid_plural "%1$s and %2$d others"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of posts, 2: names
+#: includes/class-digest.php:117
+msgid "%1$d new post from %2$s"
+msgid_plural "%1$d new posts from %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-digest.php:123
+#: includes/class-digest.php:477
+msgid "Your Stubli today"
+msgstr ""
+
+#: includes/class-digest.php:179
+msgid "Open Stubli:"
+msgstr ""
+
+#: includes/class-digest.php:180
+msgid "You get at most one of these a day, and only when something is new. Turn it off in the app: You → Settings and more → Daily summary."
+msgstr ""
+
+#: includes/class-digest.php:442
+msgid "This phone didn't give a usable address for notifications."
+msgstr ""
+
+#: includes/class-digest.php:478
+msgid "This is how your daily summary will look. Nothing new right now."
+msgstr ""
+
+#: includes/class-feedback.php:75
+#: includes/class-feedback.php:76
+#: includes/class-feedback.php:77
+#: includes/class-feedback.php:79
+msgid "Feedback"
+msgstr ""
+
+#: includes/class-feedback.php:78
+msgid "All feedback"
+msgstr ""
+
+#: includes/class-feedback.php:80
+msgid "No feedback yet."
+msgstr ""
+
+#: includes/class-feedback.php:239
+msgid "Stubli couldn't reach the Stubli team just now. Your note is still here; try again in a moment."
+msgstr ""
+
+#: includes/class-feedback.php:246
+#: assets/app/app.js:3088
+msgid "The note didn't go through. Try again in a moment."
+msgstr ""
+
+#: includes/class-feedback.php:264
+msgid "Thank you, that's plenty for now. Please send more in an hour."
+msgstr ""
+
+#: includes/class-feedback.php:293
+#: includes/class-journal.php:364
+#: includes/class-notes.php:638
+#: includes/class-replies.php:192
+#: assets/app/app.js:3081
+msgid "Write a few words first."
+msgstr ""
+
+#: includes/class-feedback.php:296
+msgid "Idea"
+msgstr ""
+
+#: includes/class-feedback.php:297
+msgid "Not working"
+msgstr ""
+
+#: includes/class-feedback.php:298
+#: look/inc/views.php:1122
+#: assets/app/app.js:3034
+msgid "Kind words"
+msgstr ""
+
+#: includes/class-feedback.php:299
+msgid "Host report"
+msgstr ""
+
+#: includes/class-feedback.php:347
+#: includes/class-notes.php:301
+msgid "Note"
+msgstr ""
+
+#: includes/class-feedback.php:348
+msgid "Reply to"
+msgstr ""
+
+#: includes/class-feedback.php:349
+msgid "Version · device"
+msgstr ""
+
+#: includes/class-feedback.php:350
+msgid "Screenshot"
+msgstr ""
+
+#: includes/class-feedback.php:351
+msgid "Received"
+msgstr ""
+
+#: includes/class-feedback.php:369
+#: assets/app/app.js:1621
+#: assets/app/app.js:1794
+msgid "Open"
+msgstr ""
+
+#: includes/class-follows.php:33
+msgid "That doesn't look like a website address."
+msgstr ""
+
+#: includes/class-follows.php:38
+msgid "We couldn't reach that site. Check the address and try again."
+msgstr ""
+
+#: includes/class-follows.php:50
+msgid "That site isn't a Stubli site yet, so it can't be followed."
+msgstr ""
+
+#: includes/class-follows.php:56
+#: includes/class-follows.php:64
+msgid "That site's Stubli profile couldn't be read."
+msgstr ""
+
+#: includes/class-follows.php:91
+msgid "You've blocked this site. Unblock it in Settings to follow it."
+msgstr ""
+
+#: includes/class-follows.php:98
+msgid "You can't follow your own site."
+msgstr ""
+
+#: includes/class-friends.php:147
+msgid "You can only choose friends among the people you follow."
+msgstr ""
+
+#: includes/class-guestbook.php:49
+msgid "Thanks for stopping by. Say hello, share a tip, or tell me where you're reading from."
+msgstr ""
+
+#: includes/class-guestbook.php:143
+msgid "Your guest book page isn't there any more."
+msgstr ""
+
+#: includes/class-helper.php:90
+#: includes/class-helper.php:139
+msgid "Only the site owner can add plugins."
+msgstr ""
+
+#: includes/class-helper.php:96
+msgid "This site doesn't let you add plugins. Ask your host whether your plan allows it."
+msgstr ""
+
+#: includes/class-helper.php:110
+msgid "WordPress.org couldn't be reached just now. Try again in a moment."
+msgstr ""
+
+#: includes/class-helper.php:113
+msgid "This host asks for FTP details before adding plugins, so Stubli can't do it for you. Add Webmention under Plugins → Add New."
+msgstr ""
+
+#: includes/class-helper.php:119
+#: includes/class-helper.php:125
+msgid "Webmention couldn't be added just now. Try again, or add it under Plugins → Add New."
+msgstr ""
+
+#: includes/class-helper.php:129
+msgid "Webmention is there but couldn't be switched on. Switch it on under Plugins."
+msgstr ""
+
+#: includes/class-hostcheck.php:78
+msgid "Too many checks right now. Try again in an hour."
+msgstr ""
+
+#: includes/class-hostcheck.php:155
+msgid "Stubli needs PHP 7.4 or newer; 8.1 or newer is best."
+msgstr ""
+
+#: includes/class-hostcheck.php:156
+msgid "Stubli needs WordPress 6.5 or newer."
+msgstr ""
+
+#: includes/class-hostcheck.php:157
+msgid "Webmention plugin"
+msgstr ""
+
+#: includes/class-hostcheck.php:157
+msgid "Comments and guest book entries travel between sites with the free Webmention plugin. Use \"Add Webmention\" at the top of this page."
+msgstr ""
+
+#: includes/class-hostcheck.php:158
+msgid "Secure address (https)"
+msgstr ""
+
+#: includes/class-hostcheck.php:158
+msgid "Your address should start with https://. Most hosts offer a free certificate; look for \"SSL\" or \"Let's Encrypt\" in your host's settings."
+msgstr ""
+
+#: includes/class-hostcheck.php:162
+msgid "Photo processing"
+msgstr ""
+
+#: includes/class-hostcheck.php:162
+msgid "JPEG and WebP photos both work."
+msgstr ""
+
+#: includes/class-hostcheck.php:162
+msgid "JPEG works. WebP photos would need a newer image library, which is optional."
+msgstr ""
+
+#: includes/class-hostcheck.php:162
+msgid "This host can't resize photos (no GD or Imagick). Ask your host to enable one of them."
+msgstr ""
+
+#. translators: %s: size
+#: includes/class-hostcheck.php:165
+msgid "Largest upload: %s"
+msgstr ""
+
+#. translators: %s: size
+#: includes/class-hostcheck.php:165
+msgid "The app makes photos smaller before sending, so 8 MB is plenty. Below 2 MB, some photos won't upload."
+msgstr ""
+
+#. translators: %s: size
+#: includes/class-hostcheck.php:168
+msgid "Memory: %s"
+msgstr ""
+
+#. translators: %s: size
+#: includes/class-hostcheck.php:168
+msgid "no limit"
+msgstr ""
+
+#. translators: %s: size
+#: includes/class-hostcheck.php:168
+msgid "Photo processing likes 128 MB or more. Lower can work for smaller photos."
+msgstr ""
+
+#: includes/class-hostcheck.php:177
+msgid "Background jobs"
+msgstr ""
+
+#: includes/class-hostcheck.php:178
+msgid "New posts from people you follow are fetched regularly."
+msgstr ""
+
+#: includes/class-hostcheck.php:178
+msgid "WordPress's own background jobs are switched off here. Ask your host to run wp-cron.php every 15 minutes, or your feed won't update."
+msgstr ""
+
+#: includes/class-hostcheck.php:178
+msgid "Background jobs haven't run in the last two hours. On quiet sites they only run when someone visits; a real cron job from your host every 15 minutes fixes that."
+msgstr ""
+
+#: includes/class-hostcheck.php:182
+msgid "Reaching other Stubli sites"
+msgstr ""
+
+#: includes/class-hostcheck.php:182
+msgid "This site can open other Stubli sites, so following works."
+msgstr ""
+
+#: includes/class-hostcheck.php:182
+msgid "This site couldn't reach stubli.app. Some hosts block outgoing connections; ask yours to allow them."
+msgstr ""
+
+#: includes/class-hostcheck.php:203
+msgid "stubli.app opened your profile from outside, the way your friends' sites will."
+msgstr ""
+
+#: includes/class-hostcheck.php:204
+msgid "This is stubli.app itself."
+msgstr ""
+
+#: includes/class-hostcheck.php:205
+msgid "Your host shows other sites a \"checking your browser\" page instead of your site. Friends' sites can't get past it, so follows and comments won't work. This is common on free hosting and usually can't be switched off."
+msgstr ""
+
+#: includes/class-hostcheck.php:206
+msgid "Your host or a security plugin turned stubli.app away. Look for a firewall or \"bot protection\" setting and allow other sites to reach your site's API."
+msgstr ""
+
+#: includes/class-hostcheck.php:207
+msgid "Your site answered, but not with Stubli. Is the Stubli plugin active?"
+msgstr ""
+
+#: includes/class-hostcheck.php:208
+msgid "stubli.app couldn't reach your site at all. Is it published and public?"
+msgstr ""
+
+#: includes/class-hostcheck.php:209
+msgid "Couldn't ask stubli.app to check right now. Try again later."
+msgstr ""
+
+#: includes/class-hostcheck.php:210
+msgid "stubli.app reached your site but got an unexpected answer."
+msgstr ""
+
+#: includes/class-hostcheck.php:213
+msgid "Other sites reaching yours"
+msgstr ""
+
+#: includes/class-hostcheck.php:231
+msgid "Host not named"
+msgstr ""
+
+#: includes/class-hostcheck.php:258
+msgid "Is this host Stubli-ready?"
+msgstr ""
+
+#: includes/class-hostcheck.php:259
+msgid "Checks what Stubli needs from your web host, including whether other Stubli sites can reach yours. It takes a few seconds."
+msgstr ""
+
+#: includes/class-hostcheck.php:261
+msgid "Thank you. The result is with the Stubli team and helps build the list of hosts that work."
+msgstr ""
+
+#: includes/class-hostcheck.php:263
+msgid "The result couldn't be sent just now. Try again later."
+msgstr ""
+
+#: includes/class-hostcheck.php:271
+msgid "OK"
+msgstr ""
+
+#: includes/class-hostcheck.php:271
+msgid "Worth a look"
+msgstr ""
+
+#: includes/class-hostcheck.php:271
+msgid "Needs fixing"
+msgstr ""
+
+#: includes/class-hostcheck.php:286
+msgid "This host is Stubli-ready."
+msgstr ""
+
+#. translators: %d: number of problems
+#: includes/class-hostcheck.php:286
+msgid "%d thing needs fixing before Stubli works fully here."
+msgid_plural "%d things need fixing before Stubli works fully here."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-hostcheck.php:292
+msgid "Which host is this? (optional, e.g. Infomaniak or WordPress.com Personal)"
+msgstr ""
+
+#: includes/class-hostcheck.php:296
+msgid "Check again"
+msgstr ""
+
+#: includes/class-hostcheck.php:296
+msgid "Run the check"
+msgstr ""
+
+#: includes/class-hostcheck.php:297
+msgid "Check and send the result to the Stubli team"
+msgstr ""
+
+#: includes/class-hostcheck.php:299
+msgid "Sending shares the results above, your site's address, your Stubli and PHP versions and the host name you typed. Nothing else."
+msgstr ""
+
+#: includes/class-install.php:245
+msgid "Every 15 minutes"
+msgstr ""
+
+#: includes/class-invites.php:152
+msgid "This invite has already been used."
+msgstr ""
+
+#: includes/class-invites.php:152
+msgid "This invite isn't valid any more."
+msgstr ""
+
+#: includes/class-invites.php:156
+msgid "That doesn't look like a site address."
+msgstr ""
+
+#: includes/class-invites.php:162
+msgid "Your site couldn't confirm the invite. Try the link again."
+msgstr ""
+
+#: includes/class-journal.php:77
+#: includes/class-journal.php:527
+#: includes/class-journal.php:597
+#: includes/class-journal.php:680
+#: includes/class-rest.php:421
+msgid "That entry isn't here any more."
+msgstr ""
+
+#: includes/class-journal.php:89
+msgid "That collection name didn't work. Try another."
+msgstr ""
+
+#: includes/class-journal.php:367
+msgid "That entry is over 5,000 characters. Trim a little and it will fit."
+msgstr ""
+
+#: includes/class-journal.php:602
+msgid "That entry is already published."
+msgstr ""
+
+#: includes/class-journal.php:643
+#: includes/class-journal.php:663
+msgid "That didn't save. Your changes are still here, so try again."
+msgstr ""
+
+#: includes/class-journal.php:698
+#: includes/class-rest.php:422
+msgid "That entry can't be brought back."
+msgstr ""
+
+#: includes/class-journal.php:904
+#: includes/class-setup.php:303
+#: includes/class-setup.php:351
+msgid "Choose a photo first."
+msgstr ""
+
+#: includes/class-journal.php:908
+msgid "That file isn't a photo. Try a JPEG, PNG or WebP image."
+msgstr ""
+
+#: includes/class-journal.php:917
+msgid "That photo didn't upload. Try again in a moment."
+msgstr ""
+
+#: includes/class-links.php:68
+msgid "Each link needs a name and a web address, like Shop and shop.example.com."
+msgstr ""
+
+#: includes/class-mine.php:307
+#: includes/class-rest.php:520
+msgid "You can't upload photos here."
+msgstr ""
+
+#: includes/class-mine.php:323
+msgid "A post keeps at least one photo. To remove them all, delete the post instead."
+msgstr ""
+
+#: includes/class-mine.php:326
+#: includes/class-posts.php:224
+msgid "A post can hold up to 10 photos."
+msgstr ""
+
+#: includes/class-mine.php:340
+msgid "That photo didn't upload, so nothing has changed. Try again when you're ready."
+msgstr ""
+
+#: includes/class-mine.php:378
+#: includes/class-mine.php:477
+#: includes/class-mine.php:529
+msgid "That post isn't here any more."
+msgstr ""
+
+#: includes/class-mine.php:381
+#: includes/class-mine.php:392
+#: includes/class-posts.php:232
+msgid "That caption is a little long. Trim it to 2,200 characters and it will fit."
+msgstr ""
+
+#: includes/class-mine.php:495
+msgid "That post can't be brought back."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-moderation.php:85
+msgid "%s is taking a break from comments. Nothing you wrote is lost; try again another time."
+msgstr ""
+
+#: includes/class-moderation.php:96
+msgid "Lots of notes are arriving at once. Please try again in an hour."
+msgstr ""
+
+#: includes/class-moderation.php:117
+msgid "Stubli only keeps comments, not reactions."
+msgstr ""
+
+#: includes/class-moderation.php:164
+msgid "Comments on Stubli come from your own Stubli site. Open this post on your Stubli and write your comment there."
+msgstr ""
+
+#: includes/class-moderation.php:165
+#: look/inc/views.php:409
+#: look/inc/views.php:887
+msgid "Comment from your own Stubli"
+msgstr ""
+
+#: includes/class-moderation.php:213
+msgid "That doesn't look like another site's address."
+msgstr ""
+
+#: includes/class-moderation.php:370
+#: includes/class-notes.php:736
+msgid "That note is already gone."
+msgstr ""
+
+#: includes/class-moderation.php:385
+msgid "Choose Show it, Not now or Block this site."
+msgstr ""
+
+#: includes/class-move.php:95
+#: includes/class-move.php:235
+msgid "That move link isn't valid any more. Make a new one on your old Stubli: You → Settings and more → Move to another site."
+msgstr ""
+
+#: includes/class-move.php:152
+msgid "That isn't a different site."
+msgstr ""
+
+#: includes/class-move.php:157
+msgid "The new site couldn't be confirmed."
+msgstr ""
+
+#: includes/class-move.php:171
+msgid "This is a move link for this Stubli. Open the Stubli app on your new site and paste it under \"Moving here from another Stubli?\" (in the setup, or under You → Settings and more → Move to another site). Keep it private: it lets the new site copy your photos, journal, guest book and people, including entries only you can see."
+msgstr ""
+
+#: includes/class-move.php:172
+#: assets/app/app.js:2014
+msgid "Move link"
+msgstr ""
+
+#: includes/class-move.php:230
+msgid "Your old Stubli couldn't be reached. Check that it's still online, then try again."
+msgstr ""
+
+#: includes/class-move.php:238
+msgid "Your old site didn't answer like a Stubli. Update Stubli there to the newest version, then try again."
+msgstr ""
+
+#: includes/class-move.php:254
+msgid "That doesn't look like a move link. On your old Stubli, open You → Settings and more → Move to another site, then copy the link it shows."
+msgstr ""
+
+#: includes/class-move.php:258
+msgid "That's this site's own move link. Paste it into your new Stubli instead."
+msgstr ""
+
+#: includes/class-move.php:438
+msgid "Nothing is being moved."
+msgstr ""
+
+#. translators: %s: name
+#: includes/class-notes.php:213
+msgid "A letter from %s"
+msgstr ""
+
+#: includes/class-notes.php:229
+msgid "Notes: if you leave a note on this site without a Stubli of your own, we keep your name, the way to reach you that you give us, and your message, so the owner can read it and write back. Only the owner sees it; it never appears on the site. Notes from visitors are deleted after 90 days, or sooner if you ask. To stop spam, a one-way code made from your network address is kept with the note; the address itself is not stored."
+msgstr ""
+
+#: includes/class-notes.php:230
+msgid "If you send a note from your own Stubli, this site receives your site's address, name and photo along with the note."
+msgstr ""
+
+#: includes/class-notes.php:242
+#: includes/class-notes.php:256
+msgid "Stubli notes"
+msgstr ""
+
+#: includes/class-notes.php:293
+#: includes/class-notes.php:351
+msgid "Notes"
+msgstr ""
+
+#: includes/class-notes.php:297
+#: assets/app/app.js:683
+#: assets/app/app.js:840
+msgid "Name"
+msgstr ""
+
+#: includes/class-notes.php:305
+msgid "Date"
+msgstr ""
+
+#: includes/class-notes.php:374
+msgid "That doesn't look like a Stubli address."
+msgstr ""
+
+#: includes/class-notes.php:377
+msgid "That's your own site."
+msgstr ""
+
+#: includes/class-notes.php:429
+msgid "Their site didn't take the note just now. It may not have the latest Stubli yet. Try again later."
+msgstr ""
+
+#: includes/class-notes.php:476
+#: includes/class-notes.php:550
+msgid "They're taking a break, so notes are paused for now."
+msgstr ""
+
+#: includes/class-notes.php:480
+msgid "That's a lot of notes for one day. Try again tomorrow."
+msgstr ""
+
+#: includes/class-notes.php:559
+msgid "Add your name, so they know who it's from."
+msgstr ""
+
+#: includes/class-notes.php:562
+msgid "Add an email, phone number or other way to reach you, so they can write back."
+msgstr ""
+
+#: includes/class-notes.php:569
+msgid "Lots of notes have arrived here recently. Please try again later."
+msgstr ""
+
+#: includes/class-notes.php:641
+msgid "That note is over 1,000 characters. Trim a little and it will fit."
+msgstr ""
+
+#: includes/class-posts.php:221
+msgid "Choose at least one photo."
+msgstr ""
+
+#: includes/class-posts.php:299
+msgid "That video arrived without its cover picture. Try sharing it again."
+msgstr ""
+
+#: includes/class-posts.php:303
+msgid "That video's cover picture couldn't be read. Try sharing it again."
+msgstr ""
+
+#: includes/class-posts.php:307
+msgid "Videos can be up to a minute long. Trim it on your phone, then share it again."
+msgstr ""
+
+#: includes/class-posts.php:313
+msgid "That file isn't a photo or video. Try a JPEG, PNG or HEIC photo, or an MP4 or MOV video."
+msgstr ""
+
+#: includes/class-posts.php:384
+msgid "That video didn't upload. It may be too large for your host; try a shorter clip."
+msgstr ""
+
+#: includes/class-posts.php:384
+msgid "That photo didn't upload. Your caption is saved; try again when you're ready."
+msgstr ""
+
+#: includes/class-posts.php:507
+msgid "Videos need WordPress.com Premium or above. Photos work on your plan."
+msgstr ""
+
+#: includes/class-posts.php:508
+msgid "Your host doesn't accept video files, so you can share photos here but not videos."
+msgstr ""
+
+#: includes/class-prompts.php:37
+msgid "A perfect Sunday…"
+msgstr ""
+
+#: includes/class-prompts.php:38
+msgid "Ask me about…"
+msgstr ""
+
+#: includes/class-prompts.php:39
+msgid "Currently obsessed with…"
+msgstr ""
+
+#: includes/class-prompts.php:40
+msgid "The best café in my city…"
+msgstr ""
+
+#: includes/class-prompts.php:41
+msgid "I'm known for…"
+msgstr ""
+
+#: includes/class-prompts.php:42
+msgid "A photo I'm proud of…"
+msgstr ""
+
+#: includes/class-prompts.php:43
+msgid "Something I'm learning…"
+msgstr ""
+
+#: includes/class-prompts.php:44
+msgid "My favourite walk…"
+msgstr ""
+
+#: includes/class-prompts.php:45
+msgid "The last thing that made me laugh…"
+msgstr ""
+
+#: includes/class-prompts.php:46
+msgid "Teach me something about…"
+msgstr ""
+
+#: includes/class-prompts.php:92
+msgid "Something about those cards didn't look right. Try again."
+msgstr ""
+
+#. translators: %d: characters
+#: includes/class-prompts.php:104
+msgid "Keep each answer under %d characters, so it fits on its card."
+msgstr ""
+
+#: includes/class-replies.php:94
+msgid "Comments I wrote"
+msgstr ""
+
+#. translators: %s: author name
+#: includes/class-replies.php:130
+msgid "A comment by %s"
+msgstr ""
+
+#: includes/class-replies.php:134
+msgid "In reply to"
+msgstr ""
+
+#: includes/class-replies.php:155
+msgid "That post isn't in your feed."
+msgstr ""
+
+#: includes/class-replies.php:171
+msgid "That doesn't look like a page address."
+msgstr ""
+
+#: includes/class-replies.php:174
+msgid "That's your own site. Reply there directly."
+msgstr ""
+
+#: includes/class-replies.php:195
+msgid "That comment is over 1,000 characters. Trim a little and it will fit."
+msgstr ""
+
+#: includes/class-replies.php:243
+msgid "That comment is already gone."
+msgstr ""
+
+#: includes/class-rest.php:166
+msgid "Post not found."
+msgstr ""
+
+#: includes/class-rest.php:183
+msgid "Too many tries. Please wait a little."
+msgstr ""
+
+#: includes/class-rest.php:345
+msgid "You don't follow that site."
+msgstr ""
+
+#: includes/class-seasonal.php:260
+msgid "Happy New Year"
+msgstr ""
+
+#: includes/class-seasonal.php:262
+msgid "Happy Valentine's Day"
+msgstr ""
+
+#: includes/class-seasonal.php:264
+msgid "Boo! Happy Halloween"
+msgstr ""
+
+#: includes/class-seasonal.php:266
+msgid "Merry Christmas"
+msgstr ""
+
+#: includes/class-seasonal.php:268
+msgid "Happy Swiss National Day"
+msgstr ""
+
+#: includes/class-setup.php:242
+#: assets/app/app.js:955
+#: assets/app/app.js:2187
+msgid "Add the name people should see."
+msgstr ""
+
+#: includes/class-setup.php:311
+#: includes/class-setup.php:359
+msgid "That file isn't a photo. Try a JPEG or PNG."
+msgstr ""
+
+#: includes/class-setup.php:317
+#: includes/class-setup.php:365
+#: assets/app/app.js:2340
+msgid "That didn't upload. Try again when you're ready."
+msgstr ""
+
+#: includes/class-setup.php:362
+#: assets/app/app.js:895
+msgid "Cover photo"
+msgstr ""
+
+#: includes/class-setup.php:414
+msgid "That doesn't look like an invite link. It ends in /invite/?t= and a code."
+msgstr ""
+
+#: look/inc/helpers.php:351
+msgid "today"
+msgstr ""
+
+#: look/inc/helpers.php:354
+#: assets/app/app.js:1490
+msgid "yesterday"
+msgstr ""
+
+#. translators: %d: number of days
+#: look/inc/helpers.php:358
+msgid "%d days ago"
+msgstr ""
+
+#: look/inc/helpers.php:376
+msgid "A photo"
+msgstr ""
+
+#: look/inc/helpers.php:579
+msgid "They"
+msgstr ""
+
+#: look/inc/helpers.php:583
+msgid "Your journal is a blank page. One line about today is a fine start."
+msgstr ""
+
+#: look/inc/helpers.php:584
+msgid "Nothing written yet. The best entries begin with an ordinary day."
+msgstr ""
+
+#: look/inc/helpers.php:585
+msgid "Your first entry can be short. Future you will be glad you wrote it."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/helpers.php:588
+msgid "%s's journal is still a blank page. Good stories take their time."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/helpers.php:590
+msgid "Nothing written yet. %s is probably out living the first entry."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/helpers.php:592
+msgid "The ink on %s's first entry is still drying. Come back soon."
+msgstr ""
+
+#: look/inc/helpers.php:594
+msgid "Write your first entry"
+msgstr ""
+
+#: look/inc/helpers.php:597
+msgid "Nothing in here yet. A photo from today would look lovely."
+msgstr ""
+
+#: look/inc/helpers.php:598
+msgid "An empty shelf, waiting for its first photo."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/helpers.php:601
+msgid "No photos here yet. %s is still choosing the good ones."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/helpers.php:603
+msgid "This spot is saved for %s's next favourite photo."
+msgstr ""
+
+#: look/inc/helpers.php:605
+#: assets/app/app.js:567
+msgid "Post a photo"
+msgstr ""
+
+#: look/inc/helpers.php:635
+#: look/inc/views.php:466
+msgid "Made with"
+msgstr ""
+
+#: look/inc/helpers.php:635
+msgid "Make your own"
+msgstr ""
+
+#: look/inc/setup.php:45
+#: look/inc/views.php:142
+msgid "Auto"
+msgstr ""
+
+#: look/inc/setup.php:46
+#: assets/app/app.js:1963
+#: assets/app/app.js:2096
+msgid "Light"
+msgstr ""
+
+#: look/inc/setup.php:47
+#: assets/app/app.js:1963
+#: assets/app/app.js:2096
+msgid "Paper"
+msgstr ""
+
+#: look/inc/setup.php:48
+#: assets/app/app.js:1963
+#: assets/app/app.js:2096
+msgid "Dark"
+msgstr ""
+
+#: look/inc/setup.php:50
+#: look/inc/views.php:142
+#: assets/app/app.js:1963
+#: assets/app/app.js:2096
+msgid "Reading mode"
+msgstr ""
+
+#. translators: 1: current photo, 2: number of photos
+#: look/inc/setup.php:52
+#: look/inc/views.php:565
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: look/inc/setup.php:54
+msgid "Previous photo"
+msgstr ""
+
+#: look/inc/setup.php:55
+msgid "Next photo"
+msgstr ""
+
+#. translators: 1: current photo, 2: number of photos
+#: look/inc/setup.php:57
+msgid "Photo %1$d of %2$d"
+msgstr ""
+
+#: look/inc/setup.php:58
+msgid "That doesn't look like a website address. Try something like yourname.com."
+msgstr ""
+
+#: look/inc/setup.php:184
+#: look/inc/views.php:706
+#: look/inc/views.php:737
+#: look/inc/views.php:761
+msgid "All entries"
+msgstr ""
+
+#: look/inc/setup.php:188
+#: look/inc/views.php:256
+#: look/inc/views.php:840
+#: assets/app/app.js:621
+#: assets/app/app.js:1921
+#: assets/app/app.js:1926
+msgid "Links"
+msgstr ""
+
+#: look/inc/setup.php:190
+msgid "From your own Stubli"
+msgstr ""
+
+#: look/inc/setup.php:192
+msgid "You're invited"
+msgstr ""
+
+#: look/inc/views.php:127
+msgid "Stubli (beta), home"
+msgstr ""
+
+#: look/inc/views.php:127
+#: assets/app/app.js:100
+msgid "Beta"
+msgstr ""
+
+#: look/inc/views.php:133
+msgid "Pages"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:135
+#: look/inc/views.php:138
+#: look/inc/views.php:931
+#: look/inc/views.php:980
+#: look/inc/views.php:1163
+msgid "Make your Stubli"
+msgstr ""
+
+#: look/inc/views.php:135
+#: look/inc/views.php:436
+msgid "How it works"
+msgstr ""
+
+#: look/inc/views.php:170
+msgid "cards"
+msgstr ""
+
+#: look/inc/views.php:172
+msgid "About"
+msgstr ""
+
+#: look/inc/views.php:186
+msgid "Open the app"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:196
+msgid "%s is taking a break from comments."
+msgstr ""
+
+#: look/inc/views.php:205
+#: assets/app/app.js:1713
+msgid "Reply to this"
+msgstr ""
+
+#: look/inc/views.php:212
+#: assets/app/app.js:547
+msgid "Previous card"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:214
+msgid "Next card: more about %s"
+msgstr ""
+
+#: look/inc/views.php:222
+msgid "Latest"
+msgstr ""
+
+#. translators: %s: when
+#: look/inc/views.php:232
+#: assets/app/app.js:615
+msgid "Latest · %s"
+msgstr ""
+
+#. translators: %s: collection
+#: look/inc/views.php:233
+#: assets/app/app.js:615
+msgid "in %s"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:279
+msgid "%s's page"
+msgstr ""
+
+#: look/inc/views.php:289
+msgid "Visit and connect"
+msgstr ""
+
+#: look/inc/views.php:333
+msgid "Photos:"
+msgstr ""
+
+#: look/inc/views.php:335
+#: assets/app/app.js:2452
+#: assets/app/app.js:3238
+msgid "Video"
+msgstr ""
+
+#: look/inc/views.php:341
+#: look/inc/views.php:377
+#: look/inc/views.php:817
+#: assets/app/app.js:1892
+msgid "Pinned"
+msgstr ""
+
+#: look/inc/views.php:349
+msgid "Older photos"
+msgstr ""
+
+#: look/inc/views.php:364
+#: look/inc/views.php:380
+#: assets/app/app.js:2770
+msgid "Journal entry"
+msgstr ""
+
+#: look/inc/views.php:393
+msgid "Comments"
+msgstr ""
+
+#: look/inc/views.php:395
+msgid "No comments yet."
+msgstr ""
+
+#: look/inc/views.php:407
+msgid "Comments are paused for now."
+msgstr ""
+
+#: look/inc/views.php:412
+msgid "Edit in the app"
+msgstr ""
+
+#: look/inc/views.php:427
+msgid "More about Stubli"
+msgstr ""
+
+#: look/inc/views.php:432
+#: look/inc/views.php:1164
+msgid "Help"
+msgstr ""
+
+#: look/inc/views.php:438
+msgid "See the code"
+msgstr ""
+
+#: look/inc/views.php:439
+msgid "Support Stubli"
+msgstr ""
+
+#. translators: %s: new address
+#: look/inc/views.php:491
+#: assets/app/app.js:1137
+msgid "This Stubli has moved to %s."
+msgstr ""
+
+#. translators: %s: video description
+#: look/inc/views.php:553
+#: assets/app/app.js:1614
+msgid "Play video: %s"
+msgstr ""
+
+#. translators: %s: video description
+#: look/inc/views.php:553
+#: look/inc/views.php:645
+#: assets/app/app.js:1614
+msgid "Play video"
+msgstr ""
+
+#. translators: %d: photo number
+#: look/inc/views.php:558
+msgid "See photo %d full screen"
+msgstr ""
+
+#: look/inc/views.php:569
+#: assets/app/app.js:1619
+msgid "Show photo"
+msgstr ""
+
+#. translators: %s: date and time
+#: look/inc/views.php:579
+#: look/inc/views.php:622
+#: assets/app/app.js:2725
+#: assets/app/app.js:2766
+msgid "Edited %s"
+msgstr ""
+
+#. translators: %s: date and time
+#: look/inc/views.php:579
+msgid "Edited"
+msgstr ""
+
+#. translators: %s: collection
+#: look/inc/views.php:594
+msgid "Next in %s"
+msgstr ""
+
+#. translators: %s: collection
+#: look/inc/views.php:594
+#: assets/app/app.js:1716
+#: assets/app/app.js:2069
+#: assets/app/app.js:2082
+#: assets/app/app.js:2104
+#: assets/app/app.js:2121
+#: assets/app/app.js:2377
+msgid "Next"
+msgstr ""
+
+#: look/inc/views.php:625
+#: assets/app/app.js:810
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: YouTube or Vimeo
+#: look/inc/views.php:645
+msgid "Video from %s · loads only when you press play"
+msgstr ""
+
+#: look/inc/views.php:650
+msgid "Done:"
+msgstr ""
+
+#: look/inc/views.php:722
+msgid "Read more"
+msgstr ""
+
+#: look/inc/views.php:730
+msgid "Older entries"
+msgstr ""
+
+#: look/inc/views.php:733
+msgid "Newer entries"
+msgstr ""
+
+#. translators: %s: number of entries
+#: look/inc/views.php:797
+msgid "%s signature"
+msgid_plural "%s signatures"
+msgstr[0] ""
+msgstr[1] ""
+
+#: look/inc/views.php:801
+msgid "The guest book is paused for now."
+msgstr ""
+
+#: look/inc/views.php:810
+msgid "No signatures yet"
+msgstr ""
+
+#: look/inc/views.php:810
+msgid "When friends sign from their own Stubli, their words appear here."
+msgstr ""
+
+#: look/inc/views.php:810
+msgid "Be the first to say hello."
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:824
+msgid "Unpin the entry from %s"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:824
+msgid "Pin the entry from %s to the top"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:824
+#: assets/app/app.js:1894
+msgid "Unpin"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:824
+#: assets/app/app.js:1894
+msgid "Pin"
+msgstr ""
+
+#: look/inc/views.php:856
+msgid "Sites I follow"
+msgstr ""
+
+#: look/inc/views.php:856
+msgid "· people I like to visit"
+msgstr ""
+
+#: look/inc/views.php:859
+msgid "Not following anyone yet."
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:886
+msgid "Follow %s from your own Stubli"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:891
+#: look/inc/views.php:952
+msgid "Reply to %s"
+msgstr ""
+
+#: look/inc/views.php:905
+msgid "Following happens on your own site. Enter your address and we'll take you there to confirm."
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:908
+msgid "You write it on your own site, and it shows up here too. If %1$s follows you, it appears right away; otherwise it waits for %1$s's OK."
+msgstr ""
+
+#: look/inc/views.php:913
+#: look/inc/views.php:986
+#: look/inc/views.php:1022
+msgid "Your Stubli address"
+msgstr ""
+
+#: look/inc/views.php:915
+#: look/inc/views.php:988
+msgid "This device will remember it for next time."
+msgstr ""
+
+#: look/inc/views.php:917
+#: look/inc/views.php:1026
+#: assets/app/app.js:2010
+msgid "Continue"
+msgstr ""
+
+#: look/inc/views.php:920
+msgid "No Stubli yet?"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:925
+msgid "To follow %s, you need a Stubli of your own: your own little website for photos, a journal and the people you like. Completely free, you just pay for web hosting."
+msgstr ""
+
+#: look/inc/views.php:927
+msgid "You need a Stubli of your own for this: your own little website for photos, a journal and the people you like. Completely free, you just pay for web hosting."
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:957
+msgid "%s is taking a break, so notes are paused for now."
+msgstr ""
+
+#: look/inc/views.php:959
+msgid "How to reply"
+msgstr ""
+
+#: look/inc/views.php:960
+msgid "Leave a note"
+msgstr ""
+
+#: look/inc/views.php:961
+msgid "I have a Stubli"
+msgstr ""
+
+#: look/inc/views.php:965
+msgid "Your note"
+msgstr ""
+
+#: look/inc/views.php:967
+#: assets/app/app.js:902
+#: assets/app/app.js:2066
+msgid "Your name"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:969
+msgid "How %s can reach you"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:970
+msgid "Email, phone or Instagram name"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:972
+msgid "Only %s sees this note and your contact details. Nothing appears on this page, and it's deleted after 90 days."
+msgstr ""
+
+#: look/inc/views.php:974
+msgid "Send note"
+msgstr ""
+
+#: look/inc/views.php:977
+msgid "Sent. Thank you!"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:978
+msgid "%s will see it soon and can write back to you directly."
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:979
+msgid "Back to %s's page"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:980
+msgid "Want a page like this of your own?"
+msgstr ""
+
+#. translators: %s: first name
+#: look/inc/views.php:984
+msgid "Write it in your own Stubli app. %s gets it as a private note: straight away if they follow you, otherwise after their OK."
+msgstr ""
+
+#: look/inc/views.php:990
+msgid "Continue in my app"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:1015
+msgid "%s invited you to Stubli"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:1018
+msgid "Stubli is your own little website for photos, a journal and the people you like. Once you're set up, you and %s follow each other automatically."
+msgstr ""
+
+#: look/inc/views.php:1020
+msgid "I already have a Stubli"
+msgstr ""
+
+#: look/inc/views.php:1024
+msgid "You'll confirm on your own site. This device will remember the address."
+msgstr ""
+
+#: look/inc/views.php:1029
+msgid "Not yet?"
+msgstr ""
+
+#. translators: %s: date
+#: look/inc/views.php:1033
+msgid "Setting one up takes about 15 minutes. Keep this link: during setup, paste it in \"Your people\" and you'll follow each other. It works until %s."
+msgstr ""
+
+#: look/inc/views.php:1036
+msgid "How to get started"
+msgstr ""
+
+#: look/inc/views.php:1044
+msgid "This invite has already been used"
+msgstr ""
+
+#: look/inc/views.php:1046
+msgid "This invite has expired"
+msgstr ""
+
+#: look/inc/views.php:1048
+msgid "This invite link doesn't work"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:1052
+msgid "Invites work once, for 30 days. Ask %s for a new link."
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:1053
+#: look/inc/views.php:1168
+msgid "Go to %s's page"
+msgstr ""
+
+#: look/inc/views.php:1120
+#: assets/app/app.js:3032
+msgid "An idea"
+msgstr ""
+
+#: look/inc/views.php:1120
+#: assets/app/app.js:3032
+msgid "What would make Stubli better?"
+msgstr ""
+
+#: look/inc/views.php:1120
+#: assets/app/app.js:3032
+msgid "I wish I could…"
+msgstr ""
+
+#: look/inc/views.php:1121
+#: assets/app/app.js:3033
+msgid "Something's not working"
+msgstr ""
+
+#: look/inc/views.php:1121
+#: assets/app/app.js:3033
+msgid "What happened?"
+msgstr ""
+
+#: look/inc/views.php:1121
+#: assets/app/app.js:3033
+msgid "I tried to … and then …"
+msgstr ""
+
+#: look/inc/views.php:1122
+#: assets/app/app.js:3034
+msgid "What do you like?"
+msgstr ""
+
+#: look/inc/views.php:1122
+#: assets/app/app.js:3034
+msgid "I love that…"
+msgstr ""
+
+#: look/inc/views.php:1126
+#: assets/app/app.js:3054
+msgid "What is it about?"
+msgstr ""
+
+#: look/inc/views.php:1134
+msgid "Your email or Stubli address"
+msgstr ""
+
+#: look/inc/views.php:1134
+msgid "(optional, so we can reply)"
+msgstr ""
+
+#: look/inc/views.php:1136
+msgid "A screenshot"
+msgstr ""
+
+#: look/inc/views.php:1136
+#: assets/app/app.js:684
+#: assets/app/app.js:841
+#: assets/app/app.js:895
+#: assets/app/app.js:904
+#: assets/app/app.js:2068
+#: assets/app/app.js:2464
+#: assets/app/app.js:2465
+#: assets/app/app.js:2667
+msgid "(optional)"
+msgstr ""
+
+#: look/inc/views.php:1139
+msgid "We also keep the type of phone or computer you use, to help fix problems. Nothing else."
+msgstr ""
+
+#: look/inc/views.php:1141
+#: assets/app/app.js:517
+#: assets/app/app.js:3044
+#: assets/app/app.js:3052
+#: assets/app/app.js:3064
+msgid "Send feedback"
+msgstr ""
+
+#: look/inc/views.php:1144
+#: assets/app/app.js:3045
+msgid "Thank you"
+msgstr ""
+
+#: look/inc/views.php:1145
+msgid "Your note is with the Stubli team. If you left an address and asked a question, Celestine will reply."
+msgstr ""
+
+#: look/inc/views.php:1159
+msgid "This page has moved or is gone"
+msgstr ""
+
+#: look/inc/views.php:1161
+msgid "Maybe it was tidied away. These might help:"
+msgstr ""
+
+#. translators: %s: name
+#: look/inc/views.php:1167
+msgid "Maybe it was tidied away. %s's photos are still here."
+msgstr ""
+
+#: look/page.php:18
+msgid "Skip to content"
+msgstr ""
+
+#: assets/app/app.js:43
+msgid "Help: %s"
+msgstr ""
+
+#: assets/app/app.js:43
+msgid "How this works"
+msgstr ""
+
+#: assets/app/app.js:94
+msgid "Letters, new ones waiting"
+msgstr ""
+
+#: assets/app/app.js:94
+#: assets/app/app.js:1018
+msgid "Letters"
+msgstr ""
+
+#: assets/app/app.js:166
+msgid "Have a lovely morning."
+msgstr ""
+
+#: assets/app/app.js:166
+msgid "Enjoy the rest of your afternoon."
+msgstr ""
+
+#: assets/app/app.js:166
+msgid "Have a calm evening."
+msgstr ""
+
+#: assets/app/app.js:166
+msgid "Sleep well."
+msgstr ""
+
+#: assets/app/app.js:179
+msgid "Stubli has been updated."
+msgstr ""
+
+#: assets/app/app.js:179
+msgid "Reload"
+msgstr ""
+
+#: assets/app/app.js:201
+msgid "Good morning"
+msgstr ""
+
+#: assets/app/app.js:201
+msgid "Good afternoon"
+msgstr ""
+
+#: assets/app/app.js:201
+msgid "Good evening"
+msgstr ""
+
+#: assets/app/app.js:203
+msgid "Still up, %s?"
+msgstr ""
+
+#: assets/app/app.js:203
+msgid "Still up?"
+msgstr ""
+
+#: assets/app/app.js:227
+msgid "Your session ended. Please sign in again and try once more."
+msgstr ""
+
+#: assets/app/app.js:229
+msgid "Something went wrong on the way. Try again in a moment."
+msgstr ""
+
+#: assets/app/app.js:231
+msgid "No connection right now. Try again when you're back online."
+msgstr ""
+
+#: assets/app/app.js:494
+msgid "Home"
+msgstr ""
+
+#: assets/app/app.js:496
+#: assets/app/app.js:2449
+#: assets/app/app.js:2552
+msgid "New post"
+msgstr ""
+
+#: assets/app/app.js:496
+msgctxt "tab"
+msgid "Post"
+msgstr ""
+
+#: assets/app/app.js:497
+#: assets/app/app.js:1803
+msgid "What's new"
+msgstr ""
+
+#: assets/app/app.js:498
+#: assets/app/app.js:592
+#: assets/app/app.js:611
+msgid "You"
+msgstr ""
+
+#: assets/app/app.js:502
+msgid "%s waiting for your OK"
+msgstr ""
+
+#: assets/app/app.js:511
+#: assets/app/app.js:797
+#: assets/app/app.js:881
+#: assets/app/app.js:1018
+#: assets/app/app.js:1998
+#: assets/app/app.js:2728
+#: assets/app/app.js:2752
+#: assets/app/app.js:3044
+#: assets/app/app.js:3052
+#: assets/app/app.js:3251
+msgid "Back"
+msgstr ""
+
+#: assets/app/app.js:511
+#: assets/app/app.js:592
+#: assets/app/app.js:610
+msgid "Settings and more"
+msgstr ""
+
+#: assets/app/app.js:512
+msgid "Your page"
+msgstr ""
+
+#: assets/app/app.js:512
+#: assets/app/app.js:3249
+msgid "See your page"
+msgstr ""
+
+#: assets/app/app.js:512
+msgid "Advanced settings"
+msgstr ""
+
+#: assets/app/app.js:512
+msgid "Your name, photo and bio are under Edit page. Advanced settings open your WordPress dashboard."
+msgstr ""
+
+#: assets/app/app.js:514
+#: assets/app/app.js:1952
+#: assets/app/app.js:1957
+msgid "Colour and reading mode"
+msgstr ""
+
+#: assets/app/app.js:514
+msgid "The colour of your page and how it opens for visitors: Automatic, Light, Paper or Dark."
+msgstr ""
+
+#: assets/app/app.js:514
+#: assets/app/app.js:908
+msgid "Change"
+msgstr ""
+
+#: assets/app/app.js:515
+msgid "Bring your photos from Instagram"
+msgstr ""
+
+#: assets/app/app.js:515
+msgid "bringing photos from Instagram"
+msgstr ""
+
+#: assets/app/app.js:515
+msgid "Your posts arrive with their original dates and captions."
+msgstr ""
+
+#: assets/app/app.js:515
+#: assets/app/app.js:1146
+#: assets/app/app.js:2014
+msgid "Start"
+msgstr ""
+
+#: assets/app/app.js:517
+msgid "Tell us what you think"
+msgstr ""
+
+#: assets/app/app.js:517
+msgid "Ideas, things that don't work, kind words: every note goes to the people who make Stubli."
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:1553
+#: assets/app/app.js:2131
+msgid "Put Stubli on your home screen"
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:1565
+msgid "In Safari, tap the Share button, then %s."
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:1565
+#: assets/app/app.js:2131
+msgid "Add to Home Screen"
+msgstr ""
+
+#: assets/app/app.js:518
+msgid "Open your browser's menu, then choose %s or %s."
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:1565
+#: assets/app/app.js:2131
+msgid "Add to Home screen"
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:2131
+msgid "Install app"
+msgstr ""
+
+#: assets/app/app.js:518
+#: assets/app/app.js:2131
+msgid "It opens like an app, without the browser around it."
+msgstr ""
+
+#: assets/app/app.js:519
+msgid "Stubli is free and always will be. Celestine makes it and pays for it; if you enjoy it, you can"
+msgstr ""
+
+#: assets/app/app.js:519
+msgid "leave him a tip"
+msgstr ""
+
+#: assets/app/app.js:519
+msgid "It unlocks nothing; it just keeps Stubli going."
+msgstr ""
+
+#: assets/app/app.js:547
+msgid "Next card"
+msgstr ""
+
+#: assets/app/app.js:567
+msgid "Nothing in %s yet."
+msgstr ""
+
+#: assets/app/app.js:567
+msgid "Your page is waiting for its first photo."
+msgstr ""
+
+#: assets/app/app.js:573
+#: assets/app/app.js:1218
+msgid "Video post"
+msgstr ""
+
+#: assets/app/app.js:573
+#: assets/app/app.js:615
+#: assets/app/app.js:847
+#: assets/app/app.js:1218
+msgid "Photo post"
+msgstr ""
+
+#: assets/app/app.js:573
+#: assets/app/app.js:1218
+msgid ", %s photos"
+msgstr ""
+
+#: assets/app/app.js:573
+#: assets/app/app.js:1218
+msgid ", friends only"
+msgstr ""
+
+#: assets/app/app.js:574
+#: assets/app/app.js:1219
+msgid "Edit: %s"
+msgstr ""
+
+#: assets/app/app.js:578
+#: assets/app/app.js:1222
+#: assets/app/app.js:2726
+msgid "Show more"
+msgstr ""
+
+#: assets/app/app.js:582
+msgid "Journal entry: %s"
+msgstr ""
+
+#: assets/app/app.js:592
+#: assets/app/app.js:646
+#: assets/app/app.js:681
+#: assets/app/app.js:788
+#: assets/app/app.js:1005
+#: assets/app/app.js:1226
+#: assets/app/app.js:1241
+#: assets/app/app.js:1427
+#: assets/app/app.js:1601
+#: assets/app/app.js:1699
+#: assets/app/app.js:1765
+#: assets/app/app.js:1854
+#: assets/app/app.js:1882
+#: assets/app/app.js:1921
+#: assets/app/app.js:1952
+#: assets/app/app.js:2731
+msgid "Loading…"
+msgstr ""
+
+#: assets/app/app.js:603
+msgid "Add a line about you"
+msgstr ""
+
+#: assets/app/app.js:604
+msgid "Add cards about you"
+msgstr ""
+
+#: assets/app/app.js:613
+#: assets/app/app.js:876
+#: assets/app/app.js:881
+#: assets/app/app.js:893
+msgid "Edit page"
+msgstr ""
+
+#: assets/app/app.js:613
+#: assets/app/app.js:2450
+msgid "Share"
+msgstr ""
+
+#: assets/app/app.js:613
+#: assets/app/app.js:1552
+msgid "Invite"
+msgstr ""
+
+#: assets/app/app.js:614
+msgid "Send a friend a link. Once they've set up their own Stubli, you follow each other automatically. Each link works once, for 30 days."
+msgstr ""
+
+#: assets/app/app.js:614
+#: assets/app/app.js:1581
+#: assets/app/app.js:1680
+#: assets/app/app.js:1723
+#: assets/app/app.js:2120
+msgid "Create an invite link"
+msgstr ""
+
+#: assets/app/app.js:616
+msgid "Collections"
+msgstr ""
+
+#: assets/app/app.js:617
+#: assets/app/app.js:2728
+msgid "Your journal"
+msgstr ""
+
+#: assets/app/app.js:618
+msgid "Arrange and rename collections"
+msgstr ""
+
+#: assets/app/app.js:632
+msgid "Link to your page copied."
+msgstr ""
+
+#: assets/app/app.js:679
+msgid "Your collections"
+msgstr ""
+
+#: assets/app/app.js:679
+#: assets/app/app.js:3046
+#: assets/app/app.js:3248
+msgid "Done"
+msgstr ""
+
+#: assets/app/app.js:680
+msgid "Drag to change the order of your tabs; the first one is what visitors see first. Tap the pencil to rename one or give it a short line."
+msgstr ""
+
+#: assets/app/app.js:684
+msgid "A short line about it"
+msgstr ""
+
+#: assets/app/app.js:684
+#: assets/app/app.js:841
+msgid "e.g. Mostly at dawn, by the lake."
+msgstr ""
+
+#: assets/app/app.js:685
+#: assets/app/app.js:842
+#: assets/app/app.js:893
+#: assets/app/app.js:1261
+#: assets/app/app.js:1889
+#: assets/app/app.js:1933
+#: assets/app/app.js:2764
+msgid "Save"
+msgstr ""
+
+#: assets/app/app.js:685
+#: assets/app/app.js:791
+#: assets/app/app.js:891
+#: assets/app/app.js:1622
+#: assets/app/app.js:2294
+#: assets/app/app.js:2376
+#: assets/app/app.js:3343
+msgid "Cancel"
+msgstr ""
+
+#: assets/app/app.js:687
+#: assets/app/app.js:809
+msgid "1 post"
+msgstr ""
+
+#: assets/app/app.js:687
+#: assets/app/app.js:809
+#: assets/app/app.js:3233
+msgid "%s posts"
+msgstr ""
+
+#: assets/app/app.js:688
+msgid "Edit the name and line of %s"
+msgstr ""
+
+#: assets/app/app.js:689
+#: assets/app/app.js:811
+msgid "Move %s up"
+msgstr ""
+
+#: assets/app/app.js:690
+#: assets/app/app.js:812
+msgid "Move %s down"
+msgstr ""
+
+#: assets/app/app.js:693
+msgid "Tip: hold a photo to pin it to the top of its collection."
+msgstr ""
+
+#: assets/app/app.js:700
+#: assets/app/app.js:822
+#: assets/app/app.js:856
+#: assets/app/app.js:864
+#: assets/app/app.js:893
+#: assets/app/app.js:1261
+#: assets/app/app.js:2005
+#: assets/app/app.js:2764
+#: assets/app/app.js:3008
+msgid "Saving…"
+msgstr ""
+
+#: assets/app/app.js:701
+msgid "Saved. Your page uses this order now."
+msgstr ""
+
+#: assets/app/app.js:722
+msgid "Saved. Your page shows it now."
+msgstr ""
+
+#: assets/app/app.js:762
+msgid "Unpinned from %s."
+msgstr ""
+
+#: assets/app/app.js:762
+msgid "Pinned to the top of %s on your page."
+msgstr ""
+
+#: assets/app/app.js:787
+msgid "Photo options"
+msgstr ""
+
+#: assets/app/app.js:788
+msgid "Unpin from %s"
+msgstr ""
+
+#: assets/app/app.js:788
+msgid "Pin to the top of %s"
+msgstr ""
+
+#: assets/app/app.js:788
+msgid "Put this post in a collection to pin it."
+msgstr ""
+
+#: assets/app/app.js:790
+#: assets/app/app.js:1241
+#: assets/app/app.js:1246
+#: assets/app/app.js:1261
+msgid "Edit post"
+msgstr ""
+
+#: assets/app/app.js:801
+#: assets/app/app.js:806
+msgid "Arrange your page"
+msgstr ""
+
+#: assets/app/app.js:807
+msgid "Tab order"
+msgstr ""
+
+#: assets/app/app.js:807
+msgid "The first tab is the one people see when they open your page."
+msgstr ""
+
+#: assets/app/app.js:809
+msgid "1 pinned"
+msgstr ""
+
+#: assets/app/app.js:809
+msgid "%s pinned"
+msgstr ""
+
+#: assets/app/app.js:810
+msgid "Edit %s"
+msgstr ""
+
+#: assets/app/app.js:813
+msgid "Your collections appear here once you've posted."
+msgstr ""
+
+#: assets/app/app.js:815
+msgid "Only your own page changes. Your followers still see your posts newest first in their Home."
+msgstr ""
+
+#: assets/app/app.js:824
+msgid "Saved. Your page shows the new order."
+msgstr ""
+
+#: assets/app/app.js:830
+msgid "Pin posts"
+msgstr ""
+
+#: assets/app/app.js:839
+msgid "Name and words"
+msgstr ""
+
+#: assets/app/app.js:841
+msgid "A line under the tab"
+msgstr ""
+
+#: assets/app/app.js:843
+msgid "Pin to the top"
+msgstr ""
+
+#: assets/app/app.js:844
+msgid "Tap up to %s posts to pin them to the top of this collection, in the order you tap them. Tap again to unpin. Everything else stays newest first."
+msgstr ""
+
+#: assets/app/app.js:847
+msgid "pinned %s"
+msgstr ""
+
+#: assets/app/app.js:857
+msgid "Saved. Your page shows the new name."
+msgstr ""
+
+#: assets/app/app.js:863
+msgid "That's %s pinned already. Tap one to unpin it first."
+msgstr ""
+
+#: assets/app/app.js:866
+msgid "Saved. Pinned posts lead this collection on your page."
+msgstr ""
+
+#: assets/app/app.js:866
+msgid "Saved. Nothing pinned here now."
+msgstr ""
+
+#: assets/app/app.js:889
+msgid "Choose a prompt"
+msgstr ""
+
+#: assets/app/app.js:890
+msgid "Your own prompt"
+msgstr ""
+
+#: assets/app/app.js:890
+msgid "Or write your own…"
+msgstr ""
+
+#: assets/app/app.js:890
+msgid "Use"
+msgstr ""
+
+#: assets/app/app.js:896
+msgid "Your cover photo"
+msgstr ""
+
+#: assets/app/app.js:897
+msgid "Change cover"
+msgstr ""
+
+#: assets/app/app.js:897
+msgid "Choose a cover photo"
+msgstr ""
+
+#: assets/app/app.js:898
+#: assets/app/app.js:908
+#: assets/app/app.js:1272
+#: assets/app/app.js:1895
+#: assets/app/app.js:3060
+msgid "Remove"
+msgstr ""
+
+#: assets/app/app.js:899
+#: assets/app/app.js:1889
+msgid "See it on your page"
+msgstr ""
+
+#: assets/app/app.js:899
+msgid "A wide landscape photo works best, at least 1500 × 500 pixels. JPEG, PNG or WebP. You choose which part shows, and location details are removed."
+msgstr ""
+
+#: assets/app/app.js:900
+msgid "Profile photo"
+msgstr ""
+
+#: assets/app/app.js:900
+#: assets/app/app.js:2063
+msgid "Your photo"
+msgstr ""
+
+#: assets/app/app.js:900
+#: assets/app/app.js:2063
+msgid "Your smiley"
+msgstr ""
+
+#: assets/app/app.js:901
+#: assets/app/app.js:2064
+msgid "Change photo"
+msgstr ""
+
+#: assets/app/app.js:901
+#: assets/app/app.js:2064
+#: assets/app/app.js:2773
+msgid "Add a photo"
+msgstr ""
+
+#: assets/app/app.js:901
+#: assets/app/app.js:2064
+msgid "A face, a place, anything that feels like you."
+msgstr ""
+
+#: assets/app/app.js:901
+msgid "Or keep your smiley, and make it yours below."
+msgstr ""
+
+#: assets/app/app.js:903
+#: assets/app/app.js:2067
+#: assets/app/app.js:2088
+msgid "One line about you"
+msgstr ""
+
+#: assets/app/app.js:904
+#: assets/app/app.js:2068
+msgid "she/her, they/them…"
+msgstr ""
+
+#: assets/app/app.js:905
+msgid "Cards about you"
+msgstr ""
+
+#: assets/app/app.js:905
+msgid "Up to %s cards sit behind your bio on your page. Short answers work best, and people can reply to each one."
+msgstr ""
+
+#: assets/app/app.js:908
+msgid "Remove %s"
+msgstr ""
+
+#: assets/app/app.js:911
+msgid "Add a card"
+msgstr ""
+
+#: assets/app/app.js:921
+msgid "Opening your photo…"
+msgstr ""
+
+#: assets/app/app.js:923
+#: assets/app/app.js:934
+#: assets/app/app.js:2184
+msgid "That photo couldn't be read. Try another one."
+msgstr ""
+
+#: assets/app/app.js:927
+msgid "Cover removed."
+msgstr ""
+
+#: assets/app/app.js:931
+#: assets/app/app.js:2179
+#: assets/app/app.js:2337
+msgid "Uploading…"
+msgstr ""
+
+#: assets/app/app.js:933
+#: assets/app/app.js:2183
+msgid "Lovely. That's your photo now."
+msgstr ""
+
+#: assets/app/app.js:954
+msgid "Write an answer for \"%s\", or remove that card."
+msgstr ""
+
+#: assets/app/app.js:958
+msgid "Your page is updated."
+msgstr ""
+
+#: assets/app/app.js:970
+msgid "Write back by email"
+msgstr ""
+
+#: assets/app/app.js:971
+msgid "Call or text"
+msgstr ""
+
+#: assets/app/app.js:993
+msgid "no Stubli"
+msgstr ""
+
+#: assets/app/app.js:996
+msgid "Replying to “%s”"
+msgstr ""
+
+#: assets/app/app.js:998
+msgid "Accept"
+msgstr ""
+
+#: assets/app/app.js:999
+msgid "Delete"
+msgstr ""
+
+#: assets/app/app.js:1000
+msgid "Block"
+msgstr ""
+
+#: assets/app/app.js:1008
+#: assets/app/app.js:1770
+msgid "Waiting for your OK"
+msgstr ""
+
+#: assets/app/app.js:1008
+msgid "From people you don't follow. Nothing reaches your inbox until you accept."
+msgstr ""
+
+#: assets/app/app.js:1009
+msgid "Conversations"
+msgstr ""
+
+#: assets/app/app.js:1011
+msgid "You:"
+msgstr ""
+
+#: assets/app/app.js:1013
+msgid "(new)"
+msgstr ""
+
+#: assets/app/app.js:1015
+msgid "No letters yet. When someone answers one of your cards or writes to you from their Stubli, it arrives here."
+msgstr ""
+
+#: assets/app/app.js:1016
+msgid "Letters are private: only you and the person you write to see them. They aren't end-to-end encrypted, so for anything very sensitive, use a messaging app."
+msgstr ""
+
+#: assets/app/app.js:1025
+msgid "Blocked quietly. Nothing more from them will arrive, and they aren't told."
+msgstr ""
+
+#: assets/app/app.js:1025
+msgid "Deleted."
+msgstr ""
+
+#: assets/app/app.js:1058
+msgid "Replying to your card"
+msgstr ""
+
+#: assets/app/app.js:1058
+msgid "Replying to their card"
+msgstr ""
+
+#: assets/app/app.js:1059
+msgid "not delivered"
+msgstr ""
+
+#: assets/app/app.js:1062
+msgid "%s doesn't have a Stubli, so you can't write back here."
+msgstr ""
+
+#: assets/app/app.js:1062
+msgid "They left this: %s"
+msgstr ""
+
+#: assets/app/app.js:1063
+msgid "Back to Letters"
+msgstr ""
+
+#: assets/app/app.js:1065
+msgid "Write a letter…"
+msgstr ""
+
+#: assets/app/app.js:1065
+#: assets/app/app.js:1072
+#: assets/app/app.js:1633
+#: assets/app/app.js:3064
+msgid "Sending…"
+msgstr ""
+
+#: assets/app/app.js:1065
+#: assets/app/app.js:1622
+#: assets/app/app.js:1640
+msgid "Send"
+msgstr ""
+
+#: assets/app/app.js:1084
+#: assets/app/app.js:1842
+#: assets/app/app.js:2107
+msgid "Your people"
+msgstr ""
+
+#: assets/app/app.js:1084
+msgid "friends only posts"
+msgstr ""
+
+#: assets/app/app.js:1085
+msgid "Tick your friends. They see your posts marked \"Friends only\", in their own Stubli; nobody else does."
+msgstr ""
+
+#: assets/app/app.js:1088
+msgid "Friend"
+msgstr ""
+
+#: assets/app/app.js:1089
+msgid "Show all %s"
+msgstr ""
+
+#: assets/app/app.js:1089
+#: assets/app/app.js:1935
+msgid "You don't follow anyone yet."
+msgstr ""
+
+#: assets/app/app.js:1091
+msgid "Follow someone"
+msgstr ""
+
+#: assets/app/app.js:1091
+msgid "Know someone with a Stubli? Type their address."
+msgstr ""
+
+#: assets/app/app.js:1104
+msgid "%s is a friend now."
+msgstr ""
+
+#: assets/app/app.js:1104
+msgid "%s is a friend now. Their Stubli couldn't be reached just now, so they'll see your friends only posts once it can (we keep trying for a week)."
+msgstr ""
+
+#: assets/app/app.js:1104
+msgid "%s is no longer a friend. Your friends posts leave their feed at its next check."
+msgstr ""
+
+#: assets/app/app.js:1116
+msgid "Packing your archive…"
+msgstr ""
+
+#: assets/app/app.js:1116
+msgid "%s of %s photos and videos"
+msgstr ""
+
+#: assets/app/app.js:1116
+msgid "Keep this screen open until it's ready. It can take a few minutes."
+msgstr ""
+
+#: assets/app/app.js:1118
+msgid "Your archive is ready (%s)"
+msgstr ""
+
+#: assets/app/app.js:1118
+msgid "Download"
+msgstr ""
+
+#: assets/app/app.js:1118
+msgid "Make a new one"
+msgstr ""
+
+#: assets/app/app.js:1118
+msgid "Kept on your site until %s, then removed."
+msgstr ""
+
+#: assets/app/app.js:1120
+msgid "Starting…"
+msgstr ""
+
+#: assets/app/app.js:1120
+msgid "Download everything"
+msgstr ""
+
+#: assets/app/app.js:1120
+msgid "This host can't make zip files. Ask your host to turn on PHP's Zip extension."
+msgstr ""
+
+#: assets/app/app.js:1122
+msgid "Yours to keep"
+msgstr ""
+
+#: assets/app/app.js:1122
+msgid "downloading everything"
+msgstr ""
+
+#: assets/app/app.js:1122
+msgid "One zip with your photos and videos as they are on your site, your captions, journal, comments, guest book and the people you follow. It opens offline in any browser."
+msgstr ""
+
+#: assets/app/app.js:1130
+msgid "Copying from %s… %s of %s"
+msgstr ""
+
+#: assets/app/app.js:1130
+msgid "Photos and videos arrive at full size, so this can take a while. Keep this screen open."
+msgstr ""
+
+#: assets/app/app.js:1132
+msgid "Everything from %s is here (%s items couldn't be copied)."
+msgstr ""
+
+#: assets/app/app.js:1132
+msgid "Everything from %s is here (one item couldn't be copied)."
+msgstr ""
+
+#: assets/app/app.js:1132
+msgid "Everything from %s is here."
+msgstr ""
+
+#: assets/app/app.js:1132
+msgid "Your old site now points here, and the people who follow you switch to this address within a few hours."
+msgstr ""
+
+#: assets/app/app.js:1132
+msgid "Your old site couldn't be told about the move. Your followers can follow you here by your new address."
+msgstr ""
+
+#: assets/app/app.js:1137
+msgid "Your followers switch to the new address by themselves. You can keep this site as it is, or close it once they have."
+msgstr ""
+
+#: assets/app/app.js:1139
+msgid "Your move link"
+msgstr ""
+
+#: assets/app/app.js:1139
+msgid "Copied"
+msgstr ""
+
+#: assets/app/app.js:1139
+msgid "Copy"
+msgstr ""
+
+#: assets/app/app.js:1140
+msgid "Paste it into your new Stubli, in its setup or under You → Settings and more → Move to another site. It works until %s. Keep it private: it lets the new site copy your photos, journal, guest book and people, including entries only you can see."
+msgstr ""
+
+#: assets/app/app.js:1140
+msgid "Stop this link"
+msgstr ""
+
+#: assets/app/app.js:1142
+msgid "Moving to a new WordPress, for example your own server? Make a move link here and paste it into your new Stubli. It copies everything, and your followers come along."
+msgstr ""
+
+#: assets/app/app.js:1142
+msgid "Make a move link"
+msgstr ""
+
+#: assets/app/app.js:1142
+msgid "A move link is already active. Making a new one stops the old one."
+msgstr ""
+
+#: assets/app/app.js:1146
+msgid "Move link from your old Stubli"
+msgstr ""
+
+#: assets/app/app.js:1146
+#: assets/app/app.js:2014
+msgid "oldsite.com/?stubli_move=…"
+msgstr ""
+
+#: assets/app/app.js:1148
+msgid "Move to another site"
+msgstr ""
+
+#: assets/app/app.js:1148
+msgid "moving to another site"
+msgstr ""
+
+#: assets/app/app.js:1149
+#: assets/app/app.js:2013
+msgid "Moving here from another Stubli?"
+msgstr ""
+
+#: assets/app/app.js:1161
+msgid "Tap Start again to carry on where it stopped."
+msgstr ""
+
+#: assets/app/app.js:1211
+#: assets/app/app.js:1214
+msgid "Your posts"
+msgstr ""
+
+#: assets/app/app.js:1214
+msgid "Tap a photo to change its caption, collection or descriptions, or to delete it."
+msgstr ""
+
+#: assets/app/app.js:1218
+msgid ", video"
+msgstr ""
+
+#: assets/app/app.js:1231
+#: assets/app/app.js:1832
+msgid "Undo"
+msgstr ""
+
+#: assets/app/app.js:1246
+msgid "Back to your posts"
+msgstr ""
+
+#: assets/app/app.js:1252
+msgid "Who can see it"
+msgstr ""
+
+#: assets/app/app.js:1252
+msgid "who can see a post"
+msgstr ""
+
+#: assets/app/app.js:1253
+#: assets/app/app.js:1794
+#: assets/app/app.js:2783
+msgid "Everyone"
+msgstr ""
+
+#: assets/app/app.js:1255
+msgid "Only the friend you chose sees it, in their own Stubli. It isn't on your public page."
+msgstr ""
+
+#: assets/app/app.js:1255
+msgid "Only the %s friends you chose see it, in their own Stubli. It isn't on your public page."
+msgstr ""
+
+#: assets/app/app.js:1255
+msgid "You haven't chosen any friends yet. Tick them under You → Settings and more → Your people; until then, nobody else sees this post."
+msgstr ""
+
+#: assets/app/app.js:1255
+msgid "On your page and in your followers' feeds."
+msgstr ""
+
+#: assets/app/app.js:1263
+#: assets/app/app.js:2371
+#: assets/app/app.js:2452
+msgid "Photo"
+msgstr ""
+
+#: assets/app/app.js:1264
+msgid "The first photo is the cover: it shows on your page and in your followers' feeds. Change the order with the arrows. Descriptions are optional."
+msgstr ""
+
+#: assets/app/app.js:1267
+msgid "Cover"
+msgstr ""
+
+#: assets/app/app.js:1267
+msgctxt "photo"
+msgid "New"
+msgstr ""
+
+#: assets/app/app.js:1268
+#: assets/app/app.js:2467
+msgid "Description of photo %s"
+msgstr ""
+
+#: assets/app/app.js:1268
+#: assets/app/app.js:2467
+msgid "Video %s: what happens in it?"
+msgstr ""
+
+#: assets/app/app.js:1268
+#: assets/app/app.js:2467
+msgid "Photo %s: what's in it?"
+msgstr ""
+
+#: assets/app/app.js:1270
+msgid "Make cover"
+msgstr ""
+
+#: assets/app/app.js:1271
+msgid "Replace"
+msgstr ""
+
+#: assets/app/app.js:1271
+msgid "Replace video %s"
+msgstr ""
+
+#: assets/app/app.js:1271
+msgid "Replace photo %s"
+msgstr ""
+
+#: assets/app/app.js:1272
+#: assets/app/app.js:2390
+msgid "Remove video %s"
+msgstr ""
+
+#: assets/app/app.js:1272
+#: assets/app/app.js:2390
+#: assets/app/app.js:2780
+msgid "Remove photo %s"
+msgstr ""
+
+#: assets/app/app.js:1274
+msgid "Move photo %s earlier"
+msgstr ""
+
+#: assets/app/app.js:1275
+msgid "Move photo %s later"
+msgstr ""
+
+#: assets/app/app.js:1278
+msgid "Add photos or videos"
+msgstr ""
+
+#: assets/app/app.js:1278
+msgid "Add photos"
+msgstr ""
+
+#: assets/app/app.js:1279
+#: assets/app/app.js:2379
+msgid "Opening your video…"
+msgstr ""
+
+#: assets/app/app.js:1280
+msgid "Shape for new photos"
+msgstr ""
+
+#: assets/app/app.js:1281
+#: assets/app/app.js:2375
+msgid "Portrait"
+msgstr ""
+
+#: assets/app/app.js:1281
+#: assets/app/app.js:2375
+msgid "Square"
+msgstr ""
+
+#: assets/app/app.js:1281
+#: assets/app/app.js:2375
+msgid "Landscape"
+msgstr ""
+
+#: assets/app/app.js:1283
+msgid "New photos are cropped to this shape, from the middle. The photos already in the post stay as they are."
+msgstr ""
+
+#: assets/app/app.js:1284
+msgid "Photos you take out are deleted from your site when you tap Save. You can undo straight after."
+msgstr ""
+
+#: assets/app/app.js:1286
+#: assets/app/app.js:2453
+#: assets/app/app.js:2778
+msgid "Caption"
+msgstr ""
+
+#: assets/app/app.js:1288
+msgid "Collection"
+msgstr ""
+
+#: assets/app/app.js:1290
+msgid "None"
+msgstr ""
+
+#: assets/app/app.js:1291
+#: assets/app/app.js:2462
+msgid "+ New"
+msgstr ""
+
+#: assets/app/app.js:1292
+#: assets/app/app.js:2463
+msgid "New collection name"
+msgstr ""
+
+#: assets/app/app.js:1292
+#: assets/app/app.js:2463
+msgid "e.g. Mountains"
+msgstr ""
+
+#: assets/app/app.js:1294
+#: assets/app/app.js:1295
+#: assets/app/app.js:2471
+msgid "Content note"
+msgstr ""
+
+#: assets/app/app.js:1294
+#: assets/app/app.js:2470
+msgid "The photo stays softly blurred until someone chooses to see it."
+msgstr ""
+
+#: assets/app/app.js:1297
+msgid "Changes reach your followers' feeds the next time their Stubli checks for news, usually within 15 minutes."
+msgstr ""
+
+#: assets/app/app.js:1298
+msgid "See the post"
+msgstr ""
+
+#: assets/app/app.js:1300
+msgid "Delete this post?"
+msgstr ""
+
+#: assets/app/app.js:1300
+msgid "It leaves your page, and your followers' feeds the next time they check. You can undo right after."
+msgstr ""
+
+#: assets/app/app.js:1300
+msgid "Delete post"
+msgstr ""
+
+#: assets/app/app.js:1300
+#: assets/app/app.js:2791
+msgid "Keep it"
+msgstr ""
+
+#: assets/app/app.js:1301
+msgid "Delete post…"
+msgstr ""
+
+#: assets/app/app.js:1312
+#: assets/app/app.js:2435
+msgid "A post holds up to %s photos, so only the first %s were added."
+msgstr ""
+
+#: assets/app/app.js:1319
+msgid "Added. Tap Save to keep it."
+msgstr ""
+
+#: assets/app/app.js:1319
+msgid "Replaced. Tap Save to keep it."
+msgstr ""
+
+#: assets/app/app.js:1324
+msgid "Taken out. Tap Save to keep the change."
+msgstr ""
+
+#: assets/app/app.js:1326
+msgid "That's the cover now. Tap Save to keep it."
+msgstr ""
+
+#: assets/app/app.js:1338
+msgid "Give the new collection a name, or choose one above."
+msgstr ""
+
+#: assets/app/app.js:1339
+msgid "Write a short content note, like \"Flashing lights\", or turn it off."
+msgstr ""
+
+#: assets/app/app.js:1347
+msgid "Together these are %s, and your host accepts up to %s at once. Add the videos one at a time, or choose a shorter clip."
+msgstr ""
+
+#: assets/app/app.js:1369
+msgid "The photos are back as they were."
+msgstr ""
+
+#: assets/app/app.js:1378
+#: assets/app/app.js:2992
+msgid "Deleting…"
+msgstr ""
+
+#: assets/app/app.js:1381
+msgid "Post deleted."
+msgstr ""
+
+#: assets/app/app.js:1382
+msgid "It's back on your page."
+msgstr ""
+
+#: assets/app/app.js:1399
+msgid "This browser can't show notifications."
+msgstr ""
+
+#: assets/app/app.js:1401
+msgid "Notifications are turned off for Stubli. You can allow them in your phone's settings, or use email below."
+msgstr ""
+
+#: assets/app/app.js:1427
+#: assets/app/app.js:1438
+msgid "Daily summary"
+msgstr ""
+
+#: assets/app/app.js:1430
+msgid "On iPhone, add Stubli to your Home Screen first (Share, then Add to Home Screen). Open it from there to turn this on."
+msgstr ""
+
+#: assets/app/app.js:1432
+msgid "This browser can't show notifications. Email below works everywhere."
+msgstr ""
+
+#: assets/app/app.js:1434
+msgid "On for this phone"
+msgstr ""
+
+#: assets/app/app.js:1434
+msgid "Off for this phone"
+msgstr ""
+
+#: assets/app/app.js:1435
+msgid "Send a test"
+msgstr ""
+
+#: assets/app/app.js:1435
+msgid "Turn off"
+msgstr ""
+
+#: assets/app/app.js:1436
+#: assets/app/app.js:2129
+msgid "Asking your phone…"
+msgstr ""
+
+#: assets/app/app.js:1436
+#: assets/app/app.js:2129
+msgid "Send it to this phone"
+msgstr ""
+
+#: assets/app/app.js:1438
+msgid "the daily summary"
+msgstr ""
+
+#: assets/app/app.js:1438
+#: assets/app/app.js:2127
+msgid "At most one a day, and only when something is new: comments, guest book entries and new posts from your people. Never one per post."
+msgstr ""
+
+#: assets/app/app.js:1439
+msgid "Time"
+msgstr ""
+
+#: assets/app/app.js:1440
+msgid "On your phone"
+msgstr ""
+
+#: assets/app/app.js:1441
+msgid "Also by email"
+msgstr ""
+
+#: assets/app/app.js:1441
+msgid "To %s. Handy if notifications don't reach you."
+msgstr ""
+
+#: assets/app/app.js:1446
+msgid "Saved. It arrives around %s when something is new."
+msgstr ""
+
+#: assets/app/app.js:1447
+msgid "Email is on."
+msgstr ""
+
+#: assets/app/app.js:1447
+msgid "Email is off."
+msgstr ""
+
+#: assets/app/app.js:1448
+msgid "On. Your summary arrives on this phone once a day, when something is new."
+msgstr ""
+
+#: assets/app/app.js:1448
+#: assets/app/app.js:1740
+#: assets/app/app.js:1822
+msgid "That didn't work. Try again."
+msgstr ""
+
+#: assets/app/app.js:1449
+msgid "Off for this phone."
+msgstr ""
+
+#: assets/app/app.js:1450
+msgid "Sent. It should appear in a moment."
+msgstr ""
+
+#: assets/app/app.js:1450
+msgid "Your phone's notification service didn't accept it. Turn it off and on again."
+msgstr ""
+
+#: assets/app/app.js:1462
+msgid "Their Stubli address"
+msgstr ""
+
+#: assets/app/app.js:1471
+#: assets/app/app.js:1736
+msgid "Following…"
+msgstr ""
+
+#: assets/app/app.js:1473
+msgid "You're following %s. Their photos appear in Home."
+msgstr ""
+
+#: assets/app/app.js:1475
+msgid "You're following"
+msgstr ""
+
+#: assets/app/app.js:1477
+msgid "That didn't work. Check the address and try again."
+msgstr ""
+
+#: assets/app/app.js:1489
+msgid "just now"
+msgstr ""
+
+#: assets/app/app.js:1489
+msgid "%s h ago"
+msgstr ""
+
+#: assets/app/app.js:1491
+msgid "%s days ago"
+msgstr ""
+
+#: assets/app/app.js:1511
+msgid "No connection right now. Your feed comes back when you're online."
+msgstr ""
+
+#: assets/app/app.js:1511
+msgid "Your feed didn't load this time."
+msgstr ""
+
+#: assets/app/app.js:1551
+msgid "Post your first photo"
+msgstr ""
+
+#: assets/app/app.js:1551
+msgid "It goes on your page and to your followers."
+msgstr ""
+
+#: assets/app/app.js:1551
+msgid "Post"
+msgstr ""
+
+#: assets/app/app.js:1552
+msgid "Invite one friend"
+msgstr ""
+
+#: assets/app/app.js:1552
+msgid "You follow each other once they join."
+msgstr ""
+
+#: assets/app/app.js:1553
+msgid "Opens like an app, one tap away."
+msgstr ""
+
+#: assets/app/app.js:1553
+msgid "Show me"
+msgstr ""
+
+#: assets/app/app.js:1560
+msgid "You're all set."
+msgstr ""
+
+#: assets/app/app.js:1560
+msgid "Enjoy your Stubli."
+msgstr ""
+
+#: assets/app/app.js:1562
+msgid "Your first day"
+msgstr ""
+
+#: assets/app/app.js:1562
+#: assets/app/app.js:1618
+#: assets/app/app.js:1657
+#: assets/app/app.js:1717
+msgid "%s of %s"
+msgstr ""
+
+#: assets/app/app.js:1564
+msgid "(done)"
+msgstr ""
+
+#: assets/app/app.js:1565
+msgid "Open your browser's menu, then choose %s."
+msgstr ""
+
+#: assets/app/app.js:1565
+msgid "I've done it"
+msgstr ""
+
+#: assets/app/app.js:1566
+msgid "Hide this"
+msgstr ""
+
+#: assets/app/app.js:1576
+msgid "Loading your feed…"
+msgstr ""
+
+#: assets/app/app.js:1578
+#: assets/app/app.js:1701
+#: assets/app/app.js:3249
+msgid "Try again"
+msgstr ""
+
+#: assets/app/app.js:1580
+msgid "Your feed is waiting"
+msgstr ""
+
+#: assets/app/app.js:1580
+msgid "Follow someone and their new photos will appear here, newest first. No ads, no suggestions, just the people you chose."
+msgstr ""
+
+#: assets/app/app.js:1581
+msgid "Or invite a friend"
+msgstr ""
+
+#: assets/app/app.js:1581
+msgid "When they've set up their Stubli, you follow each other automatically."
+msgstr ""
+
+#: assets/app/app.js:1585
+msgid "Show"
+msgstr ""
+
+#: assets/app/app.js:1586
+msgid "All"
+msgstr ""
+
+#: assets/app/app.js:1589
+msgid "Nothing here yet. Follow a few people and their new posts arrive here, every 15 minutes or so."
+msgstr ""
+
+#: assets/app/app.js:1589
+msgid "Find people in Discover"
+msgstr ""
+
+#: assets/app/app.js:1589
+#: assets/app/app.js:1722
+#: assets/app/app.js:2120
+msgid "Invite a friend"
+msgstr ""
+
+#: assets/app/app.js:1590
+msgid "Older posts"
+msgstr ""
+
+#: assets/app/app.js:1591
+msgid "That's everything for now"
+msgstr ""
+
+#: assets/app/app.js:1591
+msgid "You're all caught up."
+msgstr ""
+
+#: assets/app/app.js:1593
+msgid "Offline. Showing your feed from last time."
+msgstr ""
+
+#: assets/app/app.js:1593
+msgid "%s new since your last visit"
+msgstr ""
+
+#: assets/app/app.js:1611
+msgid "New"
+msgstr ""
+
+#: assets/app/app.js:1621
+msgid "Comment"
+msgstr ""
+
+#: assets/app/app.js:1621
+msgid "You commented"
+msgstr ""
+
+#: assets/app/app.js:1622
+msgid "Say something kind…"
+msgstr ""
+
+#: assets/app/app.js:1622
+msgid "It's saved on your own site too. It shows on their post right away if they follow you; otherwise after their OK."
+msgstr ""
+
+#: assets/app/app.js:1637
+msgid "Saved. They're taking a break, so Stubli will keep sending it and it shows once they're back."
+msgstr ""
+
+#: assets/app/app.js:1637
+msgid "Saved on your site. Their site didn't answer, so Stubli will keep trying for a week."
+msgstr ""
+
+#: assets/app/app.js:1637
+msgid "Sent. Thank you."
+msgstr ""
+
+#: assets/app/app.js:1640
+msgid "Couldn't send that. Try again."
+msgstr ""
+
+#: assets/app/app.js:1665
+msgid "Creating…"
+msgstr ""
+
+#: assets/app/app.js:1668
+msgid "Invite link"
+msgstr ""
+
+#: assets/app/app.js:1669
+msgid "Share…"
+msgstr ""
+
+#: assets/app/app.js:1669
+msgid "Copy link"
+msgstr ""
+
+#: assets/app/app.js:1674
+msgid "Copied. Send it to one friend."
+msgstr ""
+
+#: assets/app/app.js:1675
+msgid "Select the link and copy it."
+msgstr ""
+
+#: assets/app/app.js:1678
+msgid "Join me on Stubli"
+msgstr ""
+
+#: assets/app/app.js:1678
+msgid "I made you an invite to Stubli, a calm place for photos."
+msgstr ""
+
+#: assets/app/app.js:1693
+msgid "Couldn't load suggestions."
+msgstr ""
+
+#: assets/app/app.js:1695
+msgid "%s and %s more"
+msgstr ""
+
+#: assets/app/app.js:1695
+#: assets/app/app.js:1793
+msgid "%s and %s"
+msgstr ""
+
+#: assets/app/app.js:1703
+msgid "No suggestions yet. They come from the public lists of the people you follow, so they appear once you follow a few people who share theirs."
+msgstr ""
+
+#: assets/app/app.js:1706
+msgid "That's everyone for now"
+msgstr ""
+
+#: assets/app/app.js:1706
+msgid "New suggestions come as the people you follow follow others."
+msgstr ""
+
+#: assets/app/app.js:1706
+msgid "See them again"
+msgstr ""
+
+#: assets/app/app.js:1710
+#: assets/app/app.js:2117
+msgid "Followed by %s"
+msgstr ""
+
+#: assets/app/app.js:1711
+#: assets/app/app.js:1738
+#: assets/app/app.js:2111
+msgid "Following"
+msgstr ""
+
+#: assets/app/app.js:1714
+msgid "Photo with a content note: %s"
+msgstr ""
+
+#: assets/app/app.js:1716
+#: assets/app/app.js:1837
+#: assets/app/app.js:2100
+msgid "Not now"
+msgstr ""
+
+#: assets/app/app.js:1722
+msgid "following and invites"
+msgstr ""
+
+#: assets/app/app.js:1722
+msgid "Send them a link. Once they've set up their own Stubli, you follow each other. Each link works once, for 30 days."
+msgstr ""
+
+#: assets/app/app.js:1725
+msgid "Discover"
+msgstr ""
+
+#: assets/app/app.js:1725
+msgid "Sites followed by people you follow. No rankings, no algorithm: the newest photos come first."
+msgstr ""
+
+#: assets/app/app.js:1739
+msgid "Their new photos will appear in Home."
+msgstr ""
+
+#: assets/app/app.js:1780
+msgid "%s more from %s"
+msgstr ""
+
+#: assets/app/app.js:1781
+msgid "Nothing is waiting. Comments from people you follow appear on your page straight away."
+msgstr ""
+
+#: assets/app/app.js:1783
+msgid "Set aside · %s"
+msgstr ""
+
+#: assets/app/app.js:1789
+msgid "From people you follow"
+msgstr ""
+
+#: assets/app/app.js:1793
+msgid "%s and others"
+msgstr ""
+
+#: assets/app/app.js:1794
+msgid "%s new from %s"
+msgstr ""
+
+#: assets/app/app.js:1796
+msgid "Nothing new since your last look."
+msgstr ""
+
+#: assets/app/app.js:1798
+msgid "On your page"
+msgstr ""
+
+#: assets/app/app.js:1800
+msgid "signed your guest book"
+msgstr ""
+
+#: assets/app/app.js:1800
+msgid "commented on %s"
+msgstr ""
+
+#: assets/app/app.js:1800
+msgid "your post"
+msgstr ""
+
+#: assets/app/app.js:1801
+msgid "No new comments or guest book entries in the last two weeks."
+msgstr ""
+
+#: assets/app/app.js:1803
+msgid "Since your last look"
+msgstr ""
+
+#: assets/app/app.js:1829
+msgid "Comment on your post"
+msgstr ""
+
+#: assets/app/app.js:1829
+msgid "· followed by %s"
+msgstr ""
+
+#: assets/app/app.js:1831
+msgid "Shown on your page."
+msgstr ""
+
+#: assets/app/app.js:1831
+msgid "Set aside. It stays hidden; you'll find it under Set aside."
+msgstr ""
+
+#: assets/app/app.js:1831
+msgid "Blocked quietly. Nothing from %s will show here, and they aren't told."
+msgstr ""
+
+#: assets/app/app.js:1837
+msgid "Show it"
+msgstr ""
+
+#: assets/app/app.js:1838
+msgid "Block this site"
+msgstr ""
+
+#: assets/app/app.js:1842
+msgid "Hello"
+msgstr ""
+
+#: assets/app/app.js:1842
+#: assets/app/app.js:2075
+msgid "Interests"
+msgstr ""
+
+#: assets/app/app.js:1842
+msgid "Ready"
+msgstr ""
+
+#: assets/app/app.js:1844
+msgid "Follows the phone: light by day, dark at night."
+msgstr ""
+
+#: assets/app/app.js:1845
+msgid "Bright linen and ink, like a fresh page."
+msgstr ""
+
+#: assets/app/app.js:1846
+msgid "Warm paper with a book font for reading."
+msgstr ""
+
+#: assets/app/app.js:1847
+msgid "A dark, quiet ground that's easy on the eyes at night."
+msgstr ""
+
+#: assets/app/app.js:1861
+msgid "Go to Home"
+msgstr ""
+
+#: assets/app/app.js:1887
+#: assets/app/app.js:1888
+msgid "Welcome line"
+msgstr ""
+
+#: assets/app/app.js:1887
+msgid "A few words at the top of your guest book."
+msgstr ""
+
+#: assets/app/app.js:1890
+msgid "1 signature"
+msgstr ""
+
+#: assets/app/app.js:1890
+msgid "%s signatures"
+msgstr ""
+
+#: assets/app/app.js:1895
+msgid "Remove the entry from %s"
+msgstr ""
+
+#: assets/app/app.js:1896
+msgid "No signatures yet. When friends sign from their own Stubli, their words appear here."
+msgstr ""
+
+#: assets/app/app.js:1902
+msgid "Saved. Your guest book shows it now."
+msgstr ""
+
+#: assets/app/app.js:1912
+msgid "Entry removed from your guest book."
+msgstr ""
+
+#: assets/app/app.js:1912
+msgid "It's back in your guest book."
+msgstr ""
+
+#: assets/app/app.js:1927
+msgid "Your links"
+msgstr ""
+
+#: assets/app/app.js:1927
+msgid "A shop, a newsletter, another website: they show in the Links tab on your page."
+msgstr ""
+
+#: assets/app/app.js:1929
+msgid "Name of link %s"
+msgstr ""
+
+#: assets/app/app.js:1929
+msgid "Name, like Shop"
+msgstr ""
+
+#: assets/app/app.js:1930
+msgid "Address of link %s"
+msgstr ""
+
+#: assets/app/app.js:1931
+msgid "Move link %s up"
+msgstr ""
+
+#: assets/app/app.js:1931
+msgid "Move link %s down"
+msgstr ""
+
+#: assets/app/app.js:1931
+msgid "Remove link %s"
+msgstr ""
+
+#: assets/app/app.js:1933
+#: assets/app/app.js:2457
+#: assets/app/app.js:2773
+msgid "Add a link"
+msgstr ""
+
+#: assets/app/app.js:1934
+msgid "Sites you follow"
+msgstr ""
+
+#: assets/app/app.js:1934
+msgid "The ones you follow publicly show under your links. Change who you follow in People."
+msgstr ""
+
+#: assets/app/app.js:1936
+msgid "Open People"
+msgstr ""
+
+#: assets/app/app.js:1944
+msgid "Saved. Your Links tab shows them now."
+msgstr ""
+
+#: assets/app/app.js:1958
+#: assets/app/app.js:2091
+msgid "Colour: %s"
+msgstr ""
+
+#: assets/app/app.js:1960
+#: assets/app/app.js:2093
+msgid ", the Stubli green"
+msgstr ""
+
+#: assets/app/app.js:1962
+#: assets/app/app.js:2095
+msgid "Gold is made for dark pages. On a light page your tabs blend in a little; Dark mode suits it best."
+msgstr ""
+
+#: assets/app/app.js:1963
+#: assets/app/app.js:2096
+msgid "Automatic"
+msgstr ""
+
+#: assets/app/app.js:1965
+msgid "This is how your page opens for visitors. They can still switch with the Aa button."
+msgstr ""
+
+#: assets/app/app.js:1966
+msgid "Little surprises on special days"
+msgstr ""
+
+#: assets/app/app.js:1966
+msgid "On a few days a year, the Stubli logo joins in: confetti at New Year, heart eyes on Valentine's Day, a pumpkin at Halloween, fairy lights at Christmas, a Swiss flag on 1 August (on Swiss Stublis) and a cupcake on your Stubli's birthday."
+msgstr ""
+
+#: assets/app/app.js:1970
+msgid "Saved. Your page and the app use it now."
+msgstr ""
+
+#: assets/app/app.js:1988
+msgid "Little surprises are on."
+msgstr ""
+
+#: assets/app/app.js:1988
+msgid "Little surprises are off."
+msgstr ""
+
+#: assets/app/app.js:1999
+msgid "Step %s of 5"
+msgstr ""
+
+#: assets/app/app.js:1999
+msgid "Finish later"
+msgstr ""
+
+#: assets/app/app.js:2000
+msgid "Setup"
+msgstr ""
+
+#: assets/app/app.js:2000
+msgid "Step %s of 5: %s"
+msgstr ""
+
+#: assets/app/app.js:2014
+msgid "On your old Stubli, open You → Settings and more → Move to another site → Make a move link. Paste it here and everything comes along: photos, journal, guest book, people and settings."
+msgstr ""
+
+#: assets/app/app.js:2027
+msgid "Change your smiley"
+msgstr ""
+
+#: assets/app/app.js:2027
+msgid "Use a smiley instead"
+msgstr ""
+
+#: assets/app/app.js:2028
+msgid "Colour"
+msgstr ""
+
+#: assets/app/app.js:2030
+msgid "Colour %s"
+msgstr ""
+
+#: assets/app/app.js:2032
+msgid "Something extra"
+msgstr ""
+
+#: assets/app/app.js:2040
+msgid "That didn't save. Try again in a moment."
+msgstr ""
+
+#: assets/app/app.js:2062
+msgid "Hello! Whose Stubli is this?"
+msgstr ""
+
+#: assets/app/app.js:2062
+msgid "This is what people see at the top of your page. You can change it any time."
+msgstr ""
+
+#: assets/app/app.js:2064
+msgid "Optional. Until then, this smiley is you. Make it yours below."
+msgstr ""
+
+#: assets/app/app.js:2066
+msgid "Ana Keller"
+msgstr ""
+
+#: assets/app/app.js:2066
+msgid "The name people see on your page."
+msgstr ""
+
+#: assets/app/app.js:2067
+msgid "Photos from walks around Zurich"
+msgstr ""
+
+#: assets/app/app.js:2074
+msgid "What do you like to photograph?"
+msgstr ""
+
+#: assets/app/app.js:2074
+msgid "Each interest becomes a collection tab on your page and a way to sort the people you follow. Pick up to %s. You can add more when you post, and rename them on your You screen."
+msgstr ""
+
+#: assets/app/app.js:2079
+msgid "Interests that already have photos stay, even if you untick them."
+msgstr ""
+
+#: assets/app/app.js:2080
+msgid "Add your own interest"
+msgstr ""
+
+#: assets/app/app.js:2080
+msgid "Add your own"
+msgstr ""
+
+#: assets/app/app.js:2080
+#: assets/app/app.js:2456
+#: assets/app/app.js:2771
+msgid "Add"
+msgstr ""
+
+#: assets/app/app.js:2081
+msgid "%s of %s chosen"
+msgstr ""
+
+#: assets/app/app.js:2082
+msgid "Skip for now"
+msgstr ""
+
+#: assets/app/app.js:2086
+msgid "Make it look like you"
+msgstr ""
+
+#: assets/app/app.js:2086
+msgid "Choose a colour for buttons and tabs, and how your page reads."
+msgstr ""
+
+#: assets/app/app.js:2098
+msgid "Visitors can still switch with the Aa button."
+msgstr ""
+
+#: assets/app/app.js:2099
+msgid "Help friends find Stubli?"
+msgstr ""
+
+#: assets/app/app.js:2099
+msgid "Show one small line on your page, “Made with Stubli · Make your own”, so visitors can see how to get their own. You can change it any time in Settings."
+msgstr ""
+
+#: assets/app/app.js:2100
+msgid "Yes, show it"
+msgstr ""
+
+#: assets/app/app.js:2107
+msgid "Their new photos will be in your Home feed. Nobody is told who else you follow."
+msgstr ""
+
+#: assets/app/app.js:2110
+msgid "Show under"
+msgstr ""
+
+#: assets/app/app.js:2110
+msgid "Just Home"
+msgstr ""
+
+#: assets/app/app.js:2112
+msgid "Nobody yet, and that's fine. If a friend sent you an invite link, paste it below and you'll follow each other."
+msgstr ""
+
+#: assets/app/app.js:2113
+msgid "Got an invite link?"
+msgstr ""
+
+#: assets/app/app.js:2113
+msgid "theirname.com/invite/?t=…"
+msgstr ""
+
+#: assets/app/app.js:2113
+#: assets/app/app.js:2247
+msgid "Use link"
+msgstr ""
+
+#: assets/app/app.js:2114
+msgid "People they follow"
+msgstr ""
+
+#: assets/app/app.js:2119
+msgid "Follow someone by address"
+msgstr ""
+
+#: assets/app/app.js:2120
+msgid "Send them a link. Once they've set up their Stubli, you follow each other. Each link works once, for 30 days."
+msgstr ""
+
+#: assets/app/app.js:2121
+msgid "Follow and continue"
+msgstr ""
+
+#: assets/app/app.js:2126
+msgid "You're ready"
+msgstr ""
+
+#: assets/app/app.js:2126
+msgid "A few last choices, then your feed."
+msgstr ""
+
+#: assets/app/app.js:2127
+msgid "Your daily summary"
+msgstr ""
+
+#: assets/app/app.js:2129
+msgid "It will arrive on this phone"
+msgstr ""
+
+#: assets/app/app.js:2129
+msgid "You can turn on phone notifications later in You → Settings and more → Daily summary."
+msgstr ""
+
+#: assets/app/app.js:2131
+msgid "In Safari, tap the Share button, then"
+msgstr ""
+
+#: assets/app/app.js:2131
+msgid "Android"
+msgstr ""
+
+#: assets/app/app.js:2131
+msgid "Open the browser menu ⋮, then"
+msgstr ""
+
+#: assets/app/app.js:2132
+msgid "Your site"
+msgstr ""
+
+#: assets/app/app.js:2133
+msgid "Keep my site out of search engines"
+msgstr ""
+
+#: assets/app/app.js:2133
+msgid "Google and others won't list it. Friends still find you through Stubli."
+msgstr ""
+
+#: assets/app/app.js:2134
+msgid "Ask AI crawlers to stay away"
+msgstr ""
+
+#: assets/app/app.js:2134
+msgid "A request that respectable bots honour."
+msgstr ""
+
+#: assets/app/app.js:2135
+msgid "Stubli also turns on comments, so replies from friends' sites can arrive."
+msgstr ""
+
+#: assets/app/app.js:2135
+msgid "Stubli also turns on comments and adds the free Webmention plugin from WordPress.org, so replies from friends' sites can arrive."
+msgstr ""
+
+#: assets/app/app.js:2135
+msgid "You can change all of this later in Settings → Stubli."
+msgstr ""
+
+#: assets/app/app.js:2136
+msgid "Add Webmention in Plugins"
+msgstr ""
+
+#: assets/app/app.js:2137
+msgid "Your first photo can wait. When you're ready, tap %s at the bottom."
+msgstr ""
+
+#: assets/app/app.js:2138
+msgid "Open my feed anyway"
+msgstr ""
+
+#: assets/app/app.js:2138
+msgid "Adding Webmention…"
+msgstr ""
+
+#: assets/app/app.js:2138
+msgid "Open my feed"
+msgstr ""
+
+#: assets/app/app.js:2195
+msgid "That's %s already. Untick one to choose another."
+msgstr ""
+
+#: assets/app/app.js:2203
+msgid "That's %s already. Untick one to add another."
+msgstr ""
+
+#: assets/app/app.js:2241
+msgid "Using…"
+msgstr ""
+
+#: assets/app/app.js:2244
+msgid "them"
+msgstr ""
+
+#: assets/app/app.js:2245
+msgid "You and %s now follow each other."
+msgstr ""
+
+#: assets/app/app.js:2245
+msgid "You're following %s. They'll follow you back once their site hears from yours."
+msgstr ""
+
+#: assets/app/app.js:2267
+msgid "That didn't work. You can try again later in You → Settings and more → Daily summary."
+msgstr ""
+
+#: assets/app/app.js:2280
+msgid "Webmention couldn't be added just now."
+msgstr ""
+
+#: assets/app/app.js:2290
+msgid "Cover photo: drag to move it. Arrow keys work too."
+msgstr ""
+
+#: assets/app/app.js:2291
+msgid "Zoom"
+msgstr ""
+
+#: assets/app/app.js:2292
+msgid "Turn a quarter"
+msgstr ""
+
+#: assets/app/app.js:2292
+msgid "Turn"
+msgstr ""
+
+#: assets/app/app.js:2293
+msgid "Drag the photo to choose what shows. Use the slider to zoom."
+msgstr ""
+
+#: assets/app/app.js:2294
+#: assets/app/app.js:2340
+msgid "Use this"
+msgstr ""
+
+#: assets/app/app.js:2339
+msgid "Lovely. It's on your page now."
+msgstr ""
+
+#: assets/app/app.js:2366
+msgid "Finish setting up"
+msgstr ""
+
+#: assets/app/app.js:2366
+msgid "You're on step %s of 5."
+msgstr ""
+
+#: assets/app/app.js:2366
+msgid "Your name, interests, colour and people. About three minutes, whenever suits you."
+msgstr ""
+
+#: assets/app/app.js:2366
+msgid "Continue setup"
+msgstr ""
+
+#: assets/app/app.js:2371
+msgid "What to post"
+msgstr ""
+
+#: assets/app/app.js:2378
+msgid "New photo post"
+msgstr ""
+
+#: assets/app/app.js:2379
+msgid "Video %s, %s"
+msgstr ""
+
+#: assets/app/app.js:2379
+msgid "This browser can't preview this video, but it shares fine."
+msgstr ""
+
+#: assets/app/app.js:2379
+msgid "Preview of video %s"
+msgstr ""
+
+#: assets/app/app.js:2379
+msgid "Preview of photo %s"
+msgstr ""
+
+#: assets/app/app.js:2381
+msgid "Choose up to %s photos or videos for one post. Videos can be up to a minute."
+msgstr ""
+
+#: assets/app/app.js:2381
+msgid "Choose photos or videos"
+msgstr ""
+
+#: assets/app/app.js:2382
+msgid "Choose up to %s photos for one post."
+msgstr ""
+
+#: assets/app/app.js:2382
+msgid "Choose photos"
+msgstr ""
+
+#: assets/app/app.js:2383
+msgid "Shape"
+msgstr ""
+
+#: assets/app/app.js:2386
+msgid "The shape applies to photos. Videos keep their own shape."
+msgstr ""
+
+#: assets/app/app.js:2387
+msgid "Your photos"
+msgstr ""
+
+#: assets/app/app.js:2387
+msgid "%s selected · up to %s"
+msgstr ""
+
+#: assets/app/app.js:2387
+msgid "up to %s"
+msgstr ""
+
+#: assets/app/app.js:2389
+msgid "Show video %s"
+msgstr ""
+
+#: assets/app/app.js:2389
+msgid "Show photo %s"
+msgstr ""
+
+#: assets/app/app.js:2392
+msgid "Add more"
+msgstr ""
+
+#: assets/app/app.js:2392
+msgctxt "button"
+msgid "Choose"
+msgstr ""
+
+#: assets/app/app.js:2394
+#: assets/app/app.js:2473
+msgid "Location details are removed from your photos and videos before they're shared."
+msgstr ""
+
+#: assets/app/app.js:2421
+msgid "This video is %s, and your host accepts up to %s per file. Try a shorter clip."
+msgstr ""
+
+#: assets/app/app.js:2423
+msgid "This video is %s long. Videos can be up to a minute; trim it in your phone's Photos app, then choose it again."
+msgstr ""
+
+#: assets/app/app.js:2425
+msgid "That video couldn't be opened here. Try an MP4 or MOV from your phone's camera."
+msgstr ""
+
+#: assets/app/app.js:2429
+msgid "One photo couldn't be opened. Try a JPEG or PNG, or pick it again."
+msgstr ""
+
+#: assets/app/app.js:2429
+msgid "%s photos couldn't be opened. Try a JPEG or PNG, or pick it again."
+msgstr ""
+
+#: assets/app/app.js:2449
+msgid "Back to photos"
+msgstr ""
+
+#: assets/app/app.js:2450
+#: assets/app/app.js:2520
+#: assets/app/app.js:2545
+msgid "Sharing…"
+msgstr ""
+
+#: assets/app/app.js:2454
+msgid "Say something about it, or leave it empty."
+msgstr ""
+
+#: assets/app/app.js:2456
+#: assets/app/app.js:2771
+msgid "Web address"
+msgstr ""
+
+#: assets/app/app.js:2456
+msgid "It appears at the end of your caption and people can tap it."
+msgstr ""
+
+#: assets/app/app.js:2458
+msgid "Which collection?"
+msgstr ""
+
+#: assets/app/app.js:2463
+msgid "Each collection is a folder tab on your page. An emoji at the start is welcome."
+msgstr ""
+
+#: assets/app/app.js:2464
+msgid "Add descriptions"
+msgstr ""
+
+#: assets/app/app.js:2464
+msgid "A few words per photo, read aloud to people who use screen readers. You can add them later too."
+msgstr ""
+
+#: assets/app/app.js:2465
+msgid "Describe what's shown for people who can't see it"
+msgstr ""
+
+#: assets/app/app.js:2465
+msgid "Describe the photos for people who can't see them"
+msgstr ""
+
+#: assets/app/app.js:2470
+msgid "Add a content note"
+msgstr ""
+
+#: assets/app/app.js:2510
+msgid "Give the new collection a name, or pick one of your collections."
+msgstr ""
+
+#: assets/app/app.js:2515
+msgid "Write a few words for the content note, so people know what to expect."
+msgstr ""
+
+#: assets/app/app.js:2521
+msgid "Removing location details and preparing…"
+msgstr ""
+
+#: assets/app/app.js:2521
+msgid "Preparing your photos…"
+msgstr ""
+
+#: assets/app/app.js:2529
+msgid "Together these are %s, and your host accepts up to %s at once. Share the videos in separate posts, or choose a shorter clip."
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "Shared"
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "Your friends see it in their Stubli, in %s. It isn't on your public page."
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "Your friends see it in their Stubli. It isn't on your public page."
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "Your post is on your page in %s."
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "Your post is on your page."
+msgstr ""
+
+#: assets/app/app.js:2552
+msgid "See your post"
+msgstr ""
+
+#: assets/app/app.js:2556
+msgid "Something went wrong. Nothing was shared."
+msgstr ""
+
+#: assets/app/app.js:2556
+msgid "Your photos and words are still here."
+msgstr ""
+
+#: assets/app/app.js:2576
+#: assets/app/app.js:2775
+msgid "Adding a photo…"
+msgstr ""
+
+#: assets/app/app.js:2576
+#: assets/app/app.js:2777
+msgid "Photo %s"
+msgstr ""
+
+#: assets/app/app.js:2597
+msgid "Heading"
+msgstr ""
+
+#: assets/app/app.js:2598
+msgid "Bold"
+msgstr ""
+
+#: assets/app/app.js:2599
+msgid "Italic"
+msgstr ""
+
+#: assets/app/app.js:2600
+msgid "Underline"
+msgstr ""
+
+#: assets/app/app.js:2601
+msgid "Strikethrough"
+msgstr ""
+
+#: assets/app/app.js:2602
+msgid "Bulleted list"
+msgstr ""
+
+#: assets/app/app.js:2603
+msgid "Numbered list"
+msgstr ""
+
+#: assets/app/app.js:2604
+msgid "Checklist"
+msgstr ""
+
+#: assets/app/app.js:2605
+msgid "Quote"
+msgstr ""
+
+#: assets/app/app.js:2647
+msgid "Draft saved %s"
+msgstr ""
+
+#: assets/app/app.js:2667
+msgid "Also show it in a collection?"
+msgstr ""
+
+#: assets/app/app.js:2668
+msgid "No, just the Journal"
+msgstr ""
+
+#: assets/app/app.js:2669
+msgid "Its tile shows"
+msgstr ""
+
+#: assets/app/app.js:2670
+msgid "The first photo"
+msgstr ""
+
+#: assets/app/app.js:2670
+msgid "The words"
+msgstr ""
+
+#: assets/app/app.js:2671
+msgid "It stays in your Journal tab and also shows in %s on your page, as a tile with a small page sign."
+msgstr ""
+
+#: assets/app/app.js:2686
+msgid "Saving draft…"
+msgstr ""
+
+#: assets/app/app.js:2695
+msgid "Offline. Your draft is kept on this phone and saves when you're back."
+msgstr ""
+
+#: assets/app/app.js:2695
+msgid "Couldn't save the draft just now. It's kept on this phone."
+msgstr ""
+
+#: assets/app/app.js:2711
+msgid "Opening your journal…"
+msgstr ""
+
+#: assets/app/app.js:2715
+msgid "No journal entries yet."
+msgstr ""
+
+#: assets/app/app.js:2715
+msgid "Write one"
+msgstr ""
+
+#: assets/app/app.js:2718
+msgid "Drafts"
+msgstr ""
+
+#: assets/app/app.js:2719
+msgid "Saved %s"
+msgstr ""
+
+#: assets/app/app.js:2720
+msgid "An empty draft"
+msgstr ""
+
+#: assets/app/app.js:2721
+#: assets/app/app.js:3022
+msgid "Published"
+msgstr ""
+
+#: assets/app/app.js:2722
+msgid "Nothing published yet."
+msgstr ""
+
+#: assets/app/app.js:2728
+#: assets/app/app.js:3022
+msgid "New entry"
+msgstr ""
+
+#: assets/app/app.js:2729
+msgid "Every entry, including Only-me ones and drafts. Tap one to change or delete it."
+msgstr ""
+
+#: assets/app/app.js:2752
+msgid "Edit entry"
+msgstr ""
+
+#: assets/app/app.js:2752
+msgid "Draft"
+msgstr ""
+
+#: assets/app/app.js:2755
+msgid "Back to your journal"
+msgstr ""
+
+#: assets/app/app.js:2755
+msgid "Opening your entry…"
+msgstr ""
+
+#: assets/app/app.js:2764
+#: assets/app/app.js:3008
+msgid "Publishing…"
+msgstr ""
+
+#: assets/app/app.js:2764
+msgid "Publish"
+msgstr ""
+
+#: assets/app/app.js:2765
+msgid "Edit journal entry"
+msgstr ""
+
+#: assets/app/app.js:2765
+msgid "New journal entry"
+msgstr ""
+
+#: assets/app/app.js:2766
+msgid "All your entries"
+msgstr ""
+
+#: assets/app/app.js:2767
+msgid "Your unsaved changes from before are back. Tap Save to keep them."
+msgstr ""
+
+#: assets/app/app.js:2767
+msgid "Discard them"
+msgstr ""
+
+#: assets/app/app.js:2768
+msgid "Title (optional)"
+msgstr ""
+
+#: assets/app/app.js:2769
+msgid "Formatting"
+msgstr ""
+
+#: assets/app/app.js:2770
+msgid "What happened today?"
+msgstr ""
+
+#: assets/app/app.js:2771
+msgid "YouTube or Vimeo address"
+msgstr ""
+
+#: assets/app/app.js:2771
+msgid "A YouTube or Vimeo link"
+msgstr ""
+
+#: assets/app/app.js:2772
+msgid "It shows as a cover with a play button. Nothing loads from the video site until someone presses play."
+msgstr ""
+
+#: assets/app/app.js:2773
+msgid "Add a video link"
+msgstr ""
+
+#: assets/app/app.js:2775
+msgid "Adding %s photos…"
+msgstr ""
+
+#: assets/app/app.js:2776
+msgid "Photos in this entry"
+msgstr ""
+
+#: assets/app/app.js:2776
+msgid "Each photo sits where you put it in your text. Use the arrows to move it up or down."
+msgstr ""
+
+#: assets/app/app.js:2777
+msgid "Move photo %s up"
+msgstr ""
+
+#: assets/app/app.js:2777
+msgid "Move photo %s down"
+msgstr ""
+
+#: assets/app/app.js:2778
+msgid "(shown under the photo)"
+msgstr ""
+
+#: assets/app/app.js:2779
+msgid "Description"
+msgstr ""
+
+#: assets/app/app.js:2779
+msgid "(optional, for people who can't see it)"
+msgstr ""
+
+#: assets/app/app.js:2782
+msgid "Who can see this"
+msgstr ""
+
+#: assets/app/app.js:2783
+msgid "In your Journal tab"
+msgstr ""
+
+#: assets/app/app.js:2784
+msgid "A private note"
+msgstr ""
+
+#: assets/app/app.js:2787
+msgid "Photos in an Only-me entry aren't shown anywhere, but anyone who has a photo's exact web address could open it."
+msgstr ""
+
+#: assets/app/app.js:2788
+msgid "Saving keeps the original date and adds an \"Edited\" time under it. The earlier version is kept, privately, in WordPress. Until you save, your changes are kept on this phone."
+msgstr ""
+
+#: assets/app/app.js:2789
+msgid "Your draft saves itself to your Stubli as you write, so you can carry on from any device. Only you can see drafts. Publishing dates the entry today. Journal entries never appear in anyone's feed."
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "Delete this entry?"
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "Delete this draft?"
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "It leaves your Journal tab. You can undo right after."
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "Nobody has seen it. You can undo right after."
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "Delete entry"
+msgstr ""
+
+#: assets/app/app.js:2791
+msgid "Delete draft"
+msgstr ""
+
+#: assets/app/app.js:2792
+msgid "Delete entry…"
+msgstr ""
+
+#: assets/app/app.js:2792
+msgid "Delete draft…"
+msgstr ""
+
+#: assets/app/app.js:2935
+msgid "A photo couldn't be added. Try again."
+msgstr ""
+
+#: assets/app/app.js:2998
+msgid "Draft deleted."
+msgstr ""
+
+#: assets/app/app.js:2998
+msgid "Entry deleted."
+msgstr ""
+
+#: assets/app/app.js:2999
+msgid "It's back in your journal."
+msgstr ""
+
+#: assets/app/app.js:3015
+msgid "Saved. It shows when you edited it."
+msgstr ""
+
+#: assets/app/app.js:3022
+msgid "Only you can see this entry."
+msgstr ""
+
+#: assets/app/app.js:3022
+msgid "Your entry is in your Journal tab and in %s."
+msgstr ""
+
+#: assets/app/app.js:3022
+msgid "Your entry is in your Journal tab."
+msgstr ""
+
+#: assets/app/app.js:3022
+msgid "See your journal"
+msgstr ""
+
+#: assets/app/app.js:3024
+msgid "Something went wrong. Your entry is still here."
+msgstr ""
+
+#: assets/app/app.js:3045
+msgid "Your note is with the Stubli team."
+msgstr ""
+
+#: assets/app/app.js:3045
+msgid "If you asked a question, Celestine will reply."
+msgstr ""
+
+#: assets/app/app.js:3046
+msgid "Write another"
+msgstr ""
+
+#: assets/app/app.js:3053
+msgid "This goes to the people who make Stubli, not to anyone you follow. Every message is read."
+msgstr ""
+
+#: assets/app/app.js:3059
+msgid "Include my address ("
+msgstr ""
+
+#: assets/app/app.js:3059
+msgid ") so you can reply"
+msgstr ""
+
+#: assets/app/app.js:3060
+msgid "Your screenshot"
+msgstr ""
+
+#: assets/app/app.js:3060
+msgid "Screenshot added ·"
+msgstr ""
+
+#: assets/app/app.js:3061
+msgid "Add a screenshot"
+msgstr ""
+
+#: assets/app/app.js:3062
+msgid "We also send your Stubli version and phone type, to help fix problems. Nothing else."
+msgstr ""
+
+#: assets/app/app.js:3075
+msgid "That image couldn't be opened. Try a PNG or JPEG."
+msgstr ""
+
+#: assets/app/app.js:3167
+#: assets/app/app.js:3251
+msgid "From Instagram"
+msgstr ""
+
+#: assets/app/app.js:3211
+msgid "This download is the HTML version. Ask Instagram for a new download and choose JSON as the format."
+msgstr ""
+
+#: assets/app/app.js:3212
+msgid "That file isn't a zip file. Choose the file Instagram sent you, without unpacking it."
+msgstr ""
+
+#: assets/app/app.js:3213
+msgid "There are no posts in this download. When you request it, tick Posts (or Content)."
+msgstr ""
+
+#: assets/app/app.js:3214
+msgid "This download couldn't be read here. Try it on a computer with a current browser."
+msgstr ""
+
+#: assets/app/app.js:3222
+msgid "Instagram lets you download everything you've posted. Stubli reads that download on this device and brings your photos over, with their original dates and captions."
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "1. Ask Instagram for your download"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "In Instagram, open your profile, the menu, then"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Accounts Centre"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Choose"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Your information and permissions"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Download your information"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Pick"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Some of your information"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Posts"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid ", then"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Download to device"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Set"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Date range: All time"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Format: JSON"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "and"
+msgstr ""
+
+#: assets/app/app.js:3223
+msgid "Media quality: High"
+msgstr ""
+
+#: assets/app/app.js:3224
+msgid "Instagram emails you when it's ready, which can take a few hours. Big accounts may get several zip files: choose them all."
+msgstr ""
+
+#: assets/app/app.js:3225
+msgid "2. Choose the zip file"
+msgstr ""
+
+#: assets/app/app.js:3225
+msgid "Choose zip files"
+msgstr ""
+
+#: assets/app/app.js:3228
+msgid "Reading your download…"
+msgstr ""
+
+#: assets/app/app.js:3230
+msgid "No photo or video posts found in this download."
+msgstr ""
+
+#: assets/app/app.js:3233
+msgid "Found %s from %s to %s."
+msgstr ""
+
+#: assets/app/app.js:3234
+msgid "Videos up to a minute come along; longer ones stay behind."
+msgstr ""
+
+#: assets/app/app.js:3234
+msgid "So the videos in this download stay behind."
+msgstr ""
+
+#: assets/app/app.js:3235
+msgid "Put them in this collection"
+msgstr ""
+
+#: assets/app/app.js:3236
+msgid "Choose posts"
+msgstr ""
+
+#: assets/app/app.js:3236
+msgid "Select none"
+msgstr ""
+
+#: assets/app/app.js:3236
+msgid "Select all"
+msgstr ""
+
+#: assets/app/app.js:3240
+msgid "Captions and dates come along. Comments and likes stay on Instagram. Location details are removed. Keep this screen open while it works."
+msgstr ""
+
+#: assets/app/app.js:3241
+#: assets/app/app.js:3269
+msgid "Import 1 post"
+msgstr ""
+
+#: assets/app/app.js:3241
+#: assets/app/app.js:3269
+msgid "Import %s posts"
+msgstr ""
+
+#: assets/app/app.js:3244
+#: assets/app/app.js:3327
+msgid "Importing %s of %s…"
+msgstr ""
+
+#: assets/app/app.js:3245
+msgid "You can keep using your phone, but leave this screen open. If it stops, start again: posts already imported are skipped."
+msgstr ""
+
+#: assets/app/app.js:3245
+msgid "Stop"
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "Stopped"
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "1 post imported into %s."
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "%s posts imported into %s."
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "1 post imported."
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "%s posts imported."
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "1 was already on your page, so nothing was doubled."
+msgstr ""
+
+#: assets/app/app.js:3248
+msgid "%s were already on your page, so nothing was doubled."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "%s couldn't be imported; try again to retry them."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "One video was longer than a minute and stayed behind."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "%s videos were longer than a minute and stayed behind."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "One video couldn't be read and stayed behind."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "%s videos couldn't be read and stayed behind."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "One video stayed behind, because your site can't take videos."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "%s videos stayed behind, because your site can't take videos."
+msgstr ""
+
+#: assets/app/app.js:3249
+msgid "%s still to go."
+msgstr ""
+
+#: assets/app/app.js:3262
+msgid "Stopping after this post…"
+msgstr ""
+
+#: assets/app/app.js:3342
+msgid "Discard?"
+msgstr ""
+
+#: assets/app/app.js:3342
+msgid "Discard this post. Press again to confirm."
+msgstr ""
