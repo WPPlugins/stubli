@@ -119,6 +119,19 @@ function stubli_is_starter_page( $page ) {
  * @param string $back_url  Optional back link.
  * @param string $back_text Its label.
  */
+/**
+ * The top bar for pages without the profile card: a way back to the front page,
+ * named after the Stubli (0.2.137). stubli.app keeps its logo.
+ */
+function stubli_topbar_home() {
+	if ( class_exists( '\\Stubli\\Feedback' ) && \Stubli\Feedback::is_hub() ) {
+		stubli_topbar();
+		return;
+	}
+	$name = trim( wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) );
+	stubli_topbar( home_url( '/' ), '' !== $name ? $name : (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+}
+
 function stubli_topbar( $back_url = '', $back_text = '' ) {
 	$pages = get_pages(
 		array(
@@ -128,7 +141,9 @@ function stubli_topbar( $back_url = '', $back_text = '' ) {
 	);
 	// Pages ordered 90 or later stay out of the top bar (stubli.app keeps Privacy in its footer).
 	// WordPress's starter "Sample Page" never shows (audit #12).
-	$pages = array_values( array_filter( $pages, static fn( $p ) => (int) $p->menu_order < 90 && 'sample-page' !== $p->post_name && ! stubli_is_starter_page( $p ) ) );
+	// WordPress's fixed front page is the Stubli itself here, so it isn't listed again (19 Nov, Pink Pony's 'Profile').
+	$front = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+	$pages = array_values( array_filter( $pages, static fn( $p ) => (int) $p->menu_order < 90 && 'sample-page' !== $p->post_name && ! stubli_is_starter_page( $p ) && (int) $p->ID !== $front ) );
 	/**
 	 * Filters the pages listed in the top bar.
 	 *
@@ -150,15 +165,17 @@ function stubli_topbar( $back_url = '', $back_text = '' ) {
 	$welcome = $hub ? get_page_by_path( 'welcome' ) : null;
 	$join    = $welcome && 'publish' === $welcome->post_status ? ( function_exists( 'stubli_is_pitch' ) && stubli_is_pitch() ? '#start' : get_permalink( $welcome ) ) : '';
 	?>
+	<?php if ( stubli_visitor_view() ) : ?>
+		<p class="st-visitor-bar" role="status"><?php esc_html_e( 'You\'re seeing your Stubli as a visitor sees it.', 'stubli' ); ?> <a href="<?php echo esc_url( stubli_visitor_url( false ) ); ?>"><?php esc_html_e( 'Back to your view', 'stubli' ); ?></a></p>
+	<?php endif; ?>
 	<header class="st-top<?php echo $hub ? ' st-top-brand' : ''; ?>">
 		<?php if ( $back_url ) : ?>
 			<a class="st-top-back" href="<?php echo esc_url( $back_url ); ?>"><?php echo wp_kses( stubli_icon( 'back', 22 ), stubli_allowed_html() ); ?><span><?php echo esc_html( $back_text ); ?></span></a>
 		<?php else : ?>
 			<?php if ( $hub ) : ?>
 				<a class="st-top-host st-top-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Stubli (beta), home', 'stubli' ); ?>"><?php echo wp_kses( stubli_wordmark( true ), stubli_allowed_html() ); ?><span class="st-beta" aria-hidden="true"><?php esc_html_e( 'Beta', 'stubli' ); ?></span></a>
-			<?php else : ?>
-				<a class="st-top-host" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a>
 			<?php endif; ?>
+			<?php // No address in the top bar (0.2.137, Celestine 20 Nov): the profile card shows it; pages without the card get a way home instead. ?>
 		<?php endif; ?>
 		<?php if ( $pages ) : ?>
 			<nav class="st-top-pages" aria-label="<?php esc_attr_e( 'Pages', 'stubli' ); ?>">
@@ -170,7 +187,7 @@ function stubli_topbar( $back_url = '', $back_text = '' ) {
 				<?php endif; ?>
 			</nav>
 		<?php endif; ?>
-		<button type="button" class="st-mode" data-st-mode aria-label="<?php esc_attr_e( 'Reading mode', 'stubli' ); ?>"><span class="st-mode-aa" aria-hidden="true">Aa</span> <span class="st-mode-label"><?php esc_html_e( 'Light', 'stubli' ); ?></span></button>
+		<button type="button" class="st-mode" data-st-mode aria-label="<?php esc_attr_e( 'Reading mode', 'stubli' ); ?>"><span class="st-mode-aa" aria-hidden="true">Aa</span> <span class="st-mode-label"><span class="st-mode-is-light"><?php esc_html_e( 'Light', 'stubli' ); ?></span><span class="st-mode-is-paper"><?php esc_html_e( 'Paper', 'stubli' ); ?></span></span></button>
 	</header>
 	<?php
 }
@@ -220,13 +237,20 @@ function stubli_profile_cards() {
 					/* translators: %s: the owner's first name */
 					$write = sprintf( __( 'Write to %s', 'stubli' ), stubli_first_name() );
 					$letterbox = class_exists( '\\Stubli\\Guestbook' ) && \Stubli\Guestbook::page_id() ? add_query_arg( 'private', '1', \Stubli\Guestbook::url() ) . '#write' : add_query_arg( 'p', -1, stubli_remote_url( 'note', home_url( '/' ) ) );
-					echo '<span class="st-profile-acts"><a class="st-envelope" href="' . esc_url( $letterbox ) . '" aria-label="' . esc_attr( $write ) . '" title="' . esc_attr( $write ) . '">' . wp_kses( stubli_icon( 'mail', 20 ), stubli_allowed_html() ) . '</a>';
-					echo wp_kses( stubli_pill( stubli_remote_url( 'follow', home_url( '/' ) ), __( 'Follow', 'stubli' ) ), stubli_allowed_html() ) . '</span>';
+					echo '<span class="st-profile-acts"><a class="st-envelope" data-st-letter="' . esc_url( home_url( '/' ) ) . '" href="' . esc_url( $letterbox ) . '" aria-label="' . esc_attr( $write ) . '" title="' . esc_attr( $write ) . '">' . wp_kses( stubli_icon( 'mail', 20 ), stubli_allowed_html() ) . '</a>';
+					// Follow becomes "Following" on a device whose owner follows this Stubli (0.2.136); see the script.
+					echo '<span class="st-follow" data-st-follow data-site="' . esc_attr( untrailingslashit( home_url() ) ) . '" data-following="' . esc_attr__( 'Following', 'stubli' ) . '">' . wp_kses( stubli_pill( stubli_remote_url( 'follow', home_url( '/' ) ), __( 'Follow', 'stubli' ) ), stubli_allowed_html() ) . '</span></span>';
 				}
 				?>
 			</div>
 			<?php if ( '' !== trim( $p['bio'] ) ) : ?>
 				<p class="st-bio"><?php echo esc_html( $p['bio'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $p['link']['url'] ) ) : // Link in bio (0.58.0): rel=me lets Mastodon and others check the site is theirs. ?>
+				<p class="st-bio-link"><a href="<?php echo esc_url( $p['link']['url'] ); ?>" rel="me noopener"><?php echo wp_kses( stubli_icon( 'link', 16 ), stubli_allowed_html() ); ?><span><?php echo esc_html( $p['link']['text'] ); ?></span></a></p>
+			<?php endif; ?>
+			<?php if ( stubli_is_owner() ) : ?>
+				<p class="st-visitor-link"><a href="<?php echo esc_url( stubli_visitor_url( true ) ); ?>"><?php esc_html_e( 'See it as a visitor', 'stubli' ); ?></a></p>
 			<?php endif; ?>
 			<?php if ( ! empty( $p['on_break'] ) ) : ?>
 				<p class="st-break"><?php /* translators: %s: name */ printf( esc_html__( '%s is taking a break from comments.', 'stubli' ), esc_html( $p['name'] ) ); ?></p>
@@ -244,7 +268,7 @@ function stubli_profile_cards() {
 		<?php endforeach; ?>
 		</div>
 		<?php if ( $prompts ) : ?>
-			<div class="st-stack-nav" data-st-stack-nav hidden>
+			<div class="st-stack-nav" data-st-stack-nav>
 				<button type="button" class="st-stack-btn" data-st-prev aria-label="<?php esc_attr_e( 'Previous card', 'stubli' ); ?>"><?php echo wp_kses( stubli_icon( 'back', 18 ), stubli_allowed_html() ); ?></button>
 				<span class="st-stack-dots" aria-hidden="true"><?php echo wp_kses( str_repeat( '<span></span>', count( $prompts ) + 1 ), stubli_allowed_html() ); ?></span>
 				<button type="button" class="st-stack-btn" data-st-next aria-label="<?php /* translators: %s: name */ echo esc_attr( sprintf( __( 'Next card: more about %s', 'stubli' ), $p['name'] ) ); ?>"><?php echo wp_kses( stubli_icon( 'chev', 18 ), stubli_allowed_html() ); ?></button>
@@ -471,7 +495,7 @@ function stubli_comments( $post_id ) {
 		<?php endif; ?>
 		<?php foreach ( $comments as $c ) : ?>
 			<div class="st-comment<?php echo $c['parent'] ? ' is-reply' : ''; ?>">
-				<img class="st-comment-avatar" src="<?php echo esc_url( stubli_img_src( $c['author']['avatar'] ), array( 'http', 'https', 'data' ) ); ?>" alt="" width="32" height="32" loading="lazy">
+				<img class="st-comment-avatar" src="<?php echo esc_url( stubli_img_src( $c['author']['avatar'] ), array( 'http', 'https', 'data' ) ); ?>" alt="" width="32" height="32" loading="lazy" data-st-face="<?php echo esc_attr( stubli_face_initial( $c['author']['name'] ) ); ?>">
 				<div>
 					<p class="st-comment-meta"><a href="<?php echo esc_url( $c['author']['url'] ); ?>"><strong><?php echo esc_html( $c['author']['name'] ); ?></strong></a> <span class="st-muted"><?php echo esc_html( (string) wp_parse_url( $c['author']['url'], PHP_URL_HOST ) ); ?> · <?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $c['date'] ) ) ); ?></span></p>
 					<p class="st-comment-text"><?php echo esc_html( $c['text'] ); ?></p>
@@ -1015,7 +1039,7 @@ function stubli_view_guestbook() {
 			echo '<footer class="st-gb-sig"><span class="st-gb-ini" aria-hidden="true">' . esc_html( $ini ) . '</span>';
 			echo '<span><strong>' . esc_html( $e['author']['name'] ) . '</strong><span class="st-muted">' . esc_html( $sub ) . ' · ' . wp_kses( $when, array( 'time' => array( 'datetime' => true ) ) ) . '</span></span>';
 		} else {
-			echo '<footer class="st-gb-sig"><img src="' . esc_url( stubli_img_src( $e['author']['avatar'] ), array( 'http', 'https', 'data' ) ) . '" alt="" width="28" height="28" loading="lazy">';
+			echo '<footer class="st-gb-sig"><img src="' . esc_url( stubli_img_src( $e['author']['avatar'] ), array( 'http', 'https', 'data' ) ) . '" alt="" width="28" height="28" loading="lazy" data-st-face="' . esc_attr( stubli_face_initial( $e['author']['name'] ) ) . '">';
 			echo '<span><a href="' . esc_url( $e['author']['url'] ) . '">' . esc_html( $e['author']['name'] ) . '</a><span class="st-muted">' . esc_html( $host ) . ' · ' . wp_kses( $when, array( 'time' => array( 'datetime' => true ) ) ) . '</span></span>';
 		}
 		if ( $owner ) {
@@ -1285,8 +1309,10 @@ function stubli_view_links() {
 	echo '<div class="st-link-list">';
 	foreach ( $sites as $s ) {
 		echo '<a class="st-site-row" href="' . esc_url( $s['url'] ) . '">';
-		echo '<img src="' . esc_url( stubli_img_src( $s['avatar'] ), array( 'http', 'https', 'data' ) ) . '" alt="" width="40" height="40" loading="lazy">';
-		echo '<span><span><strong>' . esc_html( $s['name'] ) . '</strong> <span class="st-muted">' . esc_html( (string) wp_parse_url( $s['url'], PHP_URL_HOST ) ) . '</span></span>';
+		echo '<img src="' . esc_url( stubli_img_src( $s['avatar'] ), array( 'http', 'https', 'data' ) ) . '" alt="" width="40" height="40" loading="lazy" data-st-face="' . esc_attr( stubli_face_initial( '' !== trim( (string) $s['name'] ) ? $s['name'] : (string) wp_parse_url( $s['url'], PHP_URL_HOST ) ) ) . '">';
+		// Just the Stubli's name; its address stays in the link (Celestine 20 Nov: it ran past the card). No name: the address.
+		$host = (string) wp_parse_url( $s['url'], PHP_URL_HOST );
+		echo '<span><span><strong>' . esc_html( '' !== trim( (string) $s['name'] ) ? $s['name'] : $host ) . '</strong></span>';
 		if ( '' !== $s['note'] ) {
 			echo '<span>' . esc_html( $s['note'] ) . '</span>';
 		}
@@ -1515,7 +1541,7 @@ function stubli_the_content( $page ) {
  */
 function stubli_view_page() {
 	$page = get_queried_object();
-	stubli_topbar();
+	stubli_topbar_home();
 	// stubli.app's elevator pitch: a wide, designed page whose words stay editable as ordinary blocks.
 	$wide = array( 'welcome' => 'st-pitch', 'pitch' => 'st-pitch', 'how-it-works' => 'st-pitch st-guide' );
 	if ( $page instanceof WP_Post && isset( $wide[ $page->post_name ] ) && class_exists( '\\Stubli\\Feedback' ) && \Stubli\Feedback::is_hub() ) {
@@ -1589,7 +1615,7 @@ function stubli_feedback_form() {
  * Page not found.
  */
 function stubli_view_notfound() {
-	stubli_topbar();
+	stubli_topbar_home();
 	?>
 	<main class="st-main st-narrow" id="main">
 		<section class="st-card-tone st-notfound">

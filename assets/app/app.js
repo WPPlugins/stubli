@@ -12,7 +12,8 @@
 	// _f fills in each %s in order, after translating.
 	function __( s, d ) { return window.wp && wp.i18n ? wp.i18n.__( s, d || 'stubli' ) : s; }
 	function _x( s, c, d ) { return window.wp && wp.i18n ? wp.i18n._x( s, c, d || 'stubli' ) : s; }
-	function _f( s ) { var a = arguments, i = 1; return s.replace( /%s/g, function () { return String( a[ i++ ] ); } ); }
+	// Fills %s in order, and numbered %1$s, %2$s (translators may reorder those).
+	function _f( s ) { var a = arguments, i = 1; return s.replace( /%(?:(\d+)\$)?s/g, function ( m, n ) { return String( n ? a[ +n ] : a[ i++ ] ); } ); }
 	var root = document.getElementById( 'app' );
 	var store = {
 		get: function ( k ) { try { return localStorage.getItem( k ); } catch ( e ) { return null; } },
@@ -99,10 +100,10 @@
 	function icon( n, w ) {
 		return '<svg viewBox="0 0 24 24" width="' + ( w || 22 ) + '" height="' + ( w || 22 ) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + I[ n ] + '</svg>';
 	}
-	// The top of the main screens: the wordmark, the envelope for letters, and anything else on the right.
-	function topRow( extra ) {
-		var n = B.unread || 0;
-		return '<div class="a-top a-top-row">' + wordmark() + '<span class="a-top-acts"><a class="a-text-btn a-env" href="#letters" aria-label="' + esc( n ? __( 'Letters, new ones waiting', 'stubli' ) : __( 'Letters', 'stubli' ) ) + '">' + icon( 'mail', 22 ) + ( n ? '<span class="a-dot" aria-hidden="true"></span>' : '' ) + '</a>' + ( extra || '' ) + '</span></div>';
+	// The top of the main screens: the wordmark, People (it never needs a dot, so the corner suits it;
+	// Letters moved to the bar in 0.55.0, Celestine 20 Nov), and anything else on the right.
+	function topRow( extra, here ) {
+		return '<div class="a-top a-top-row">' + wordmark() + '<span class="a-top-acts"><a class="a-text-btn a-top-people" href="#discover"' + ( 'people' === here ? ' aria-current="page"' : '' ) + ' aria-label="' + esc( __( 'People', 'stubli' ) ) + '">' + icon( 'people', 22 ) + '</a>' + ( extra || '' ) + '</span></div>';
 	}
 	function wordmark() {
 		var mark = B.logo && B.logo.html ?
@@ -516,10 +517,14 @@
 		if ( /^arrange\/\d+$/.test( h ) ) { return viewPins( +h.split( '/' )[ 1 ] ); }
 		if ( /^note\/\d+$/.test( h ) ) { location.replace( '#letters' ); return; }
 		if ( h === 'letters' ) { return viewLetters(); }
+		if ( h === 'letters/new' ) { return viewNewLetter(); }
+		if ( /^letters\/.+\/write$/.test( h ) ) { return viewWrite( decodeURIComponent( h.slice( 8, -6 ) ) ); }
 		if ( /^letters\//.test( h ) ) { return viewThread( decodeURIComponent( h.slice( 8 ) ) ); }
 		if ( h === 'feedback' ) { return viewFeedback(); }
 		if ( h === 'import' ) { if ( imp && ( imp.state === 'done' || imp.state === 'empty' ) ) { imp = null; } return viewImport(); }
-		if ( h === 'discover' ) { return viewDiscover(); }
+		if ( h === 'discover' ) { pp.ask = 0; return viewDiscover(); }
+		// From the 'You're following' screen: People with that site's Unfollow open (0.58.2).
+		if ( /^discover\/unfollow\/\d+$/.test( h ) ) { pp.ask = +h.split( '/' )[ 2 ]; pp.open = true; return viewDiscover(); }
 		if ( h === 'whatsnew' ) { return viewWhatsNew(); }
 		if ( h === 'setup' ) { return viewSetup(); }
 		if ( /^edit\/\d+$/.test( h ) ) { return viewEdit( +h.split( '/' )[ 1 ] ); }
@@ -532,21 +537,21 @@
 	window.addEventListener( 'hashchange', function ( e ) {
 		var was = ( e.oldURL || '' ).split( '#' )[ 1 ];
 		was = was === undefined ? 'home' : was;
-		if ( [ 'home', 'discover', 'whatsnew', 'you', 'more' ].indexOf( was ) > -1 ) { cameFrom = '#' + was; }
+		if ( [ 'home', 'discover', 'letters', 'whatsnew', 'you', 'more' ].indexOf( was ) > -1 ) { cameFrom = '#' + was; }
 	} );
 	window.addEventListener( 'hashchange', route );
 
 	function bar( active ) {
 		var items = [
 			[ 'home', '#home', __( 'Home', 'stubli' ), 'home', __( 'Home', 'stubli' ) ],
-			[ 'discover', '#discover', __( 'People', 'stubli' ), 'people', __( 'People', 'stubli' ) ],
+			[ 'letters', '#letters', __( 'Letters', 'stubli' ), 'mail', __( 'Letters', 'stubli' ) ],
 			[ 'new', '#new', __( 'New post', 'stubli' ), 'plus', _x( 'Post', 'tab', 'stubli' ) ],
 			[ 'whatsnew', '#whatsnew', __( 'What\'s new', 'stubli' ), 'news', __( 'What\'s new', 'stubli' ) ],
 			[ 'you', '#you', __( 'You', 'stubli' ), 'you', __( 'You', 'stubli' ) ]
 		];
 		return '<div class="a-bar"><nav aria-label="' + esc( __( 'Stubli', 'stubli' ) ) + '">' + items.map( function ( i ) {
-			var waiting = B.waiting || 0, dot = i[ 0 ] === 'whatsnew' && waiting > 0;
-			return '<a href="' + esc( i[ 1 ] ) + '"' + ( i[ 0 ] === active ? ' aria-current="page"' : '' ) + ' aria-label="' + esc( i[ 2 ] + ( dot ? ', ' + _f( __( '%s waiting for your OK', 'stubli' ), waiting ) : '' ) ) + '"><span class="a-bar-i">' + icon( i[ 3 ], 24 ) + ( dot ? '<span class="a-dot" aria-hidden="true"></span>' : '' ) + '</span><span class="a-bar-l" aria-hidden="true">' + esc( i[ 4 ] ) + '</span></a>';
+			var waiting = B.waiting || 0, mail = i[ 0 ] === 'letters' && ( B.unread || 0 ) > 0, dot = mail || ( i[ 0 ] === 'whatsnew' && waiting > 0 );
+			return '<a href="' + esc( i[ 1 ] ) + '"' + ( i[ 0 ] === active ? ' aria-current="page"' : '' ) + ' aria-label="' + esc( mail ? __( 'Letters, new ones waiting', 'stubli' ) : i[ 2 ] + ( dot ? ', ' + _f( __( '%s waiting for your OK', 'stubli' ), waiting ) : '' ) ) + '"><span class="a-bar-i">' + icon( i[ 3 ], 24 ) + ( dot ? '<span class="a-dot" aria-hidden="true"></span>' : '' ) + '</span><span class="a-bar-l" aria-hidden="true">' + esc( i[ 4 ] ) + '</span></a>';
 		} ).join( '' ) + '</nav></div>';
 	}
 
@@ -706,6 +711,7 @@
 		var bio = p ? ( '<div class="a-you-head">' + ( p.avatar ? '<img src="' + esc( p.avatar ) + '" alt="" width="52" height="52">' : '<span class="a-av a-ini" style="width:52px;height:52px">' + esc( initials( name ) ) + '</span>' ) +
 			'<span><strong>' + esc( unent( name ) ) + '</strong>' + ( p.pronouns ? ' <span class="muted">' + esc( p.pronouns ) + '</span>' : '' ) + '<small class="muted">' + esc( host ) + '</small></span></div>' +
 			( p.bio ? '<p class="a-you-bio">' + esc( unent( p.bio ) ) + '</p>' : ( '<p class="a-you-bio muted"><a href="#about">' + __( 'Add a line about you', 'stubli' ) + '</a></p>' ) ) +
+			( p.link && p.link.url ? '<p class="a-you-link"><a href="' + esc( p.link.url ) + '" target="_blank" rel="noopener">' + icon( 'link', 16 ) + '<span>' + esc( p.link.text ) + '</span></a></p>' : '' ) +
 			( p.prompts && p.prompts.length ? '' : ( '<a class="a-text-btn a-you-add" href="#about">' + __( 'Add cards about you', 'stubli' ) + '</a>' ) ) ) : '';
 		var latest = mine.loaded && mine.items[ 0 ];
 		// Every collection, not only those among the posts loaded so far (0.45.18).
@@ -1076,7 +1082,7 @@
 			root.innerHTML = ( '<header class="a-head"><a class="a-text-btn" href="#you">' + __( 'Close', 'stubli' ) + '</a><h1>' + __( 'Edit page', 'stubli' ) + '</h1><span></span></header><main class="a-compose" id="main"><div class="a-feed-skel" aria-hidden="true"><span style="height:200px"></span></div></main>' );
 			Promise.all( [ send( 'GET', 'prompts', null ), me.p ? Promise.resolve( me.p ) : send( 'GET', 'profile', null ), send( 'GET', 'setup', null ) ] ).then( function ( r ) {
 				ab.cards = ( r[ 0 ].prompts || [] ).slice(); ab.choices = r[ 0 ].choices || []; ab.max = r[ 0 ].max || 3; ab.maxA = r[ 0 ].max_answer || 150;
-				me.p = me.p || r[ 1 ]; ab.bio = String( r[ 1 ].bio || '' ); ab.d = r[ 2 ]; ab.name = String( r[ 2 ].name || '' ); ab.pronouns = String( r[ 2 ].pronouns || '' ); ab.loaded = true;
+				me.p = me.p || r[ 1 ]; ab.bio = String( r[ 1 ].bio || '' ); ab.d = r[ 2 ]; ab.link = String( r[ 2 ].link || '' ); ab.linkLabel = String( r[ 2 ].linkLabel || '' ); ab.name = String( r[ 2 ].name || '' ); ab.pronouns = String( r[ 2 ].pronouns || '' ); ab.loaded = true;
 				if ( location.hash === '#about' ) { renderAbout(); }
 			}, function ( e ) { ab = null; root.innerHTML = ( '<header class="a-head"><a class="a-text-btn" href="#you">' + __( 'Close', 'stubli' ) + '</a><h1>' + __( 'Edit page', 'stubli' ) + '</h1><span></span></header><main class="a-compose" id="main"><div class="a-notice" role="alert"><p>' ) + esc( e.message ) + ( '</p><a class="a-btn quiet" href="#you">' + __( 'Back', 'stubli' ) + '</a></div></main>' ); } );
 			return;
@@ -1101,6 +1107,10 @@
 				'<div><label class="a-btn quiet" for="a-ab-file">' + icon( 'photo', 18 ) + ( ab.d.photo ? __( 'Change photo', 'stubli' ) : __( 'Add a photo', 'stubli' ) ) + '</label><input id="a-ab-file" class="a-file" type="file" accept="image/*"><p class="a-help" aria-live="polite" data-ab-photo-msg>' + esc( ab.d.photoMsg || ( ab.d.photo ? __( 'A face, a place, anything that feels like you.', 'stubli' ) : __( 'Or keep your smiley, and make it yours below.', 'stubli' ) ) ) + '</p></div></div>' + smileyPicker( ab.d ) : '' ) +
 			( '<label class="a-label" for="a-ab-name">' + __( 'Your name', 'stubli' ) + '</label><input id="a-ab-name" class="a-field" type="text" maxlength="60" autocomplete="name" value="' ) + esc( ab.name ) + '">' +
 			( '<label class="a-label" for="a-ab-bio">' + __( 'One line about you', 'stubli' ) + '</label><textarea id="a-ab-bio" class="a-field a-grow" rows="2" maxlength="160">' ) + esc( ab.bio ) + '</textarea><p class="a-count" data-ab-bio-n>' + ab.bio.length + ' / 160</p>' +
+			// Link in bio (0.58.0, Celestine 24 Nov): one link under the bio, like Instagram.
+			'<label class="a-label" for="a-ab-link">' + __( 'Link in bio', 'stubli' ) + ' <span class="muted" style="font-weight:400">' + __( '(optional)', 'stubli' ) + '</span></label><input id="a-ab-link" class="a-field" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="yourshop.com" value="' + esc( ab.link || '' ) + '">' +
+			'<label class="a-label a-ab-sub" for="a-ab-link-name">' + __( 'Name for it', 'stubli' ) + ' <span class="muted" style="font-weight:400">' + __( '(optional)', 'stubli' ) + '</span></label><input id="a-ab-link-name" class="a-field" type="text" maxlength="30" placeholder="' + esc( __( 'My shop', 'stubli' ) ) + '" value="' + esc( ab.linkLabel || '' ) + '">' +
+			'<p class="a-help">' + __( 'One link under your bio, for your shop, newsletter or website. Everything else fits in Favourites.', 'stubli' ) + '</p>' +
 			( '<label class="a-label" for="a-ab-pro">' + __( 'Pronouns', 'stubli' ) + ' <span class="muted" style="font-weight:400">' + __( '(optional)', 'stubli' ) + '</span></label><input id="a-ab-pro" class="a-field" type="text" maxlength="30" value="' ) + esc( ab.pronouns ) + '" placeholder="' + esc( __( 'she/her, they/them…', 'stubli' ) ) + '">' +
 			( '<h2 class="a-label">' + __( 'Cards about you', 'stubli' ) + '</h2><p class="muted" style="margin:-4px 0 12px">' + _f( __( 'Up to %s cards sit behind your bio on your page. Short answers work best, and people can reply to each one.', 'stubli' ), ab.max ) ) + ( '' + '</p>' ) +
 			ab.cards.map( function ( c, k ) {
@@ -1135,6 +1145,8 @@
 			} );
 		}
 		var bio = $( '#a-ab-bio' ); grow( bio );
+		var lk = $( '#a-ab-link' ), ln = $( '#a-ab-link-name' );
+		lk.addEventListener( 'input', function () { ab.link = lk.value; } ); ln.addEventListener( 'input', function () { ab.linkLabel = ln.value; } );
 		bio.addEventListener( 'keydown', function ( e ) { if ( e.key === 'Enter' ) { e.preventDefault(); } } );
 		bio.addEventListener( 'input', function () { ab.bio = bio.value.replace( /\s*\n+\s*/g, ' ' ); $( '[data-ab-bio-n]' ).textContent = ab.bio.length + ' / 160'; grow( bio ); } );
 		$$( '[data-answer]' ).forEach( function ( t ) { grow( t ); t.addEventListener( 'input', function () { var k = +t.dataset.answer; ab.cards[ k ].a = t.value.replace( /\s*\n+\s*/g, ' ' ); $( '[data-answer-n="' + k + '"]' ).textContent = ab.cards[ k ].a.length + ' / ' + ab.maxA; grow( t ); } ); } );
@@ -1153,8 +1165,9 @@
 			var empty = ab.cards.filter( function ( c ) { return ! c.a.trim(); } )[ 0 ];
 			if ( empty ) { ab.error = _f( __( 'Write an answer for "%s", or remove that card.', 'stubli' ), empty.q ); renderAbout(); return; }
 			if ( ! ab.name.trim() ) { ab.error = __( 'Add the name people should see.', 'stubli' ); renderAbout(); $( '#a-ab-name' ).focus(); return; }
+			var cover = ab.cc && ab.ccUse ? ab.ccUse() : Promise.resolve();
 			ab.busy = true; ab.error = ''; renderAbout();
-			Promise.all( [ send( 'POST', 'prompts', { prompts: ab.cards } ), send( 'POST', 'setup', { bio: ab.bio, name: ab.name.trim(), pronouns: ab.pronouns.trim() } ) ] ).then( function ( r ) {
+			cover.then( function () { return Promise.all( [ send( 'POST', 'prompts', { prompts: ab.cards } ), send( 'POST', 'setup', { bio: ab.bio, name: ab.name.trim(), pronouns: ab.pronouns.trim(), link: ( ab.link || '' ).trim(), link_label: ( ab.linkLabel || '' ).trim() } ) ] ); } ).then( function ( r ) {
 				me.p = null; me.i = 0; ab = null; location.hash = '#you'; toast( __( 'Your page is updated.', 'stubli' ) );
 			}, function ( e ) { ab.busy = false; ab.error = e.message; renderAbout(); } );
 		} );
@@ -1230,10 +1243,10 @@
 					return '<li><a class="a-lt-row' + ( c.unread ? ' is-unread' : '' ) + '" href="#letters/' + encodeURIComponent( c.with ) + '">' + face( c.avatar, c.name, 44 ) +
 						'<span class="a-lt-mid"><span class="a-lt-name">' + esc( unent( c.name ) ) + ( c.unread ? '<span class="sr"> ' + __( '(new)', 'stubli' ) + '</span>' : '' ) + '</span><span class="a-lt-last">' + esc( last ) + '</span></span>' +
 						'<span class="a-lt-when">' + esc( letterTime( c.last.date ) ) + ( c.unread ? '<span class="a-lt-dot" aria-hidden="true"></span>' : '' ) + '</span></a></li>';
-				} ).join( '' ) + '</ul>' : '<p class="muted">' + __( 'No letters yet. When someone answers one of your cards or writes to you from their Stubli, it arrives here.', 'stubli' ) + '</p>' ) +
+				} ).join( '' ) + '</ul>' : '<p class="muted">' + __( 'No letters yet. Tap New letter to write to someone you follow. Letters people write to you arrive here too.', 'stubli' ) + '</p>' ) +
 				'<p class="a-help" style="margin-top:20px">' + __( 'Letters are private: only you and the person you write to see them. They aren\'t end-to-end encrypted, so for anything very sensitive, use a messaging app.', 'stubli' ) + '</p>';
 		}
-		root.innerHTML = '<header class="a-head"><a class="a-text-btn" href="' + esc( cameFrom ) + '" aria-label="' + esc( __( 'Back', 'stubli' ) ) + '">' + icon( 'back', 22 ) + '</a><h1>' + __( 'Letters', 'stubli' ) + '</h1><span></span></header><main class="a-main" id="main">' + body + '</main>' + bar( '' );
+		root.innerHTML = '<main class="a-main" id="main">' + topRow() + '<div class="a-lt-top"><h1 class="a-greet">' + __( 'Letters', 'stubli' ) + '</h1><a class="a-btn a-lt-new" href="#letters/new">' + icon( 'pen', 16 ) + __( 'New letter', 'stubli' ) + '</a></div>' + body + '</main>' + bar( 'letters' );
 		$$( '[data-lt]' ).forEach( function ( b ) {
 			b.addEventListener( 'click', function () {
 				var id = +b.dataset.id, act = b.dataset.lt;
@@ -1246,47 +1259,103 @@
 			} );
 		} );
 	}
+	/* New letter (0.54.0, Celestine 20 Nov: "as easy as on Instagram"): pick someone you follow, write, send. */
+	function originOf( u ) { var m = /^(https?:\/\/[^\/?#]+)/i.exec( String( u || '' ) ); return m ? m[ 1 ].toLowerCase() : ''; }
+	function loadFollows() {
+		if ( pp.loaded ) { return Promise.resolve(); }
+		return send( 'GET', 'follows', null ).then( function ( r ) { pp.list = Array.isArray( r ) ? r : []; pp.loaded = true; }, function () {} );
+	}
+	function followOf( origin ) { return ( pp.list || [] ).filter( function ( f ) { return originOf( f.site_url ) === origin; } )[ 0 ] || null; }
+	var nl = { q: '' };
+	function viewNewLetter() {
+		nl.q = '';
+		renderNewLetter();
+		loadFollows().then( function () { if ( location.hash === '#letters/new' ) { renderNewLetter(); } } );
+	}
+	function newLetterRows() {
+		var q = nl.q.trim().toLowerCase(), list = ( pp.list || [] ).filter( function ( f ) { return ! q || ( ( f.name || '' ) + ' ' + hostOf( f.site_url ) ).toLowerCase().indexOf( q ) > -1; } );
+		if ( ! list.length ) { return '<p class="muted" role="status">' + ( q ? __( 'Nobody you follow matches that.', 'stubli' ) : '' ) + '</p>'; }
+		return '<ul class="a-lt-list" role="list">' + list.map( function ( f ) {
+			var host = hostOf( f.site_url ), name = unent( f.name || host );
+			return '<li><a class="a-lt-row" href="#letters/' + encodeURIComponent( originOf( f.site_url ) ) + '">' + face( f.avatar_url, name, 44 ) +
+				'<span class="a-lt-mid"><span class="a-lt-name">' + esc( name ) + '</span><span class="a-lt-last">' + esc( host ) + '</span></span><span class="a-lt-when" aria-hidden="true">' + icon( 'chev', 18 ) + '</span></a></li>';
+		} ).join( '' ) + '</ul>';
+	}
+	function renderNewLetter() {
+		var body;
+		if ( ! pp.loaded ) {
+			body = '<div class="a-feed-skel" aria-hidden="true"><span style="height:64px"></span><span style="height:64px"></span></div><p class="sr" role="status">' + __( 'Loading…', 'stubli' ) + '</p>';
+		} else if ( ! pp.list.length ) {
+			body = '<p class="muted">' + __( 'You don\'t follow anyone yet. Follow someone first, then write to them here.', 'stubli' ) + '</p><div class="a-actions"><a class="a-btn" href="#discover">' + __( 'Find people', 'stubli' ) + '</a></div>';
+		} else {
+			body = '<h2 class="a-label">' + __( 'Who to?', 'stubli' ) + '</h2>' +
+				( pp.list.length > 8 ? '<label class="sr" for="a-nl-q">' + __( 'Search the people you follow', 'stubli' ) + '</label><input id="a-nl-q" class="a-field" type="search" placeholder="' + esc( __( 'Search…', 'stubli' ) ) + '" value="' + esc( nl.q ) + '" style="margin-bottom:8px">' : '' ) +
+				'<div data-nl-rows>' + newLetterRows() + '</div>';
+		}
+		root.innerHTML = '<header class="a-head"><a class="a-text-btn" href="#letters" aria-label="' + esc( __( 'Back to Letters', 'stubli' ) ) + '">' + icon( 'back', 22 ) + '</a><h1>' + __( 'New letter', 'stubli' ) + '</h1><span></span></header><main class="a-main" id="main">' + body + '</main>' + bar( 'letters' );
+		var q = $( '#a-nl-q' ); if ( q ) { q.addEventListener( 'input', function () { nl.q = q.value; $( '[data-nl-rows]' ).innerHTML = newLetterRows(); } ); }
+	}
 	function refreshUnread() {
 		send( 'GET', 'letters', null ).then( function ( r ) {
 			B.unread = ( r.requests || [] ).length + ( r.conversations || [] ).filter( function ( c ) { return c.unread; } ).length;
 		}, function () {} );
 	}
-	function viewThread( w ) {
+	// Letters look like letters (0.56.0, Celestine 21 Nov: "make it look like email… like personal sites in the
+	// early 2000s"): each letter is a full-width card with who wrote it and when, oldest first; no chat bubbles and
+	// no typing bar. Write back opens a page of its own (#letters/<who>/write). Nothing updates by itself.
+	function threadFor( w ) {
 		if ( ! lt.thread || lt.thread.with !== w ) { lt.thread = { with: w, letters: null, text: '', busy: false, error: '' }; }
-		var th = lt.thread;
-		renderThread();
-		if ( ! lt.loaded ) { loadLetters().then( function () { if ( lt.thread === th ) { renderThread(); } } ); }
-		send( 'GET', 'letters/thread?with=' + encodeURIComponent( w ), null ).then( function ( l ) {
-			th.letters = Array.isArray( l ) ? l : []; if ( lt.thread === th ) { renderThread( true ); }
+		return lt.thread;
+	}
+	function loadThread( th, then ) {
+		if ( ! lt.loaded ) { loadLetters().then( function () { if ( lt.thread === th ) { then(); } } ); }
+		if ( ! pp.loaded ) { loadFollows().then( function () { if ( lt.thread === th ) { then(); } } ); }
+		send( 'GET', 'letters/thread?with=' + encodeURIComponent( th.with ), null ).then( function ( l ) {
+			th.letters = Array.isArray( l ) ? l : []; if ( lt.thread === th ) { then( true ); }
 			// Opening a conversation marks its letters read.
-			send( 'POST', 'letters/thread', { with: w } ).then( function ( r ) { B.unread = r.unread || 0; lt.convs.forEach( function ( c ) { if ( c.with === w ) { c.unread = false; } } ); }, function () {} );
-		}, function ( e ) { th.letters = []; th.error = e.message; renderThread(); } );
+			send( 'POST', 'letters/thread', { with: th.with } ).then( function ( r ) { B.unread = r.unread || 0; lt.convs.forEach( function ( c ) { if ( c.with === th.with ) { c.unread = false; } } ); }, function () {} );
+		}, function ( e ) { th.letters = []; th.error = e.message; if ( lt.thread === th ) { then(); } } );
+	}
+	function threadWho( th ) {
+		var c = lt.convs.filter( function ( x ) { return x.with === th.with; } )[ 0 ] || {}, letters = th.letters;
+		var lastIn = letters ? letters.filter( function ( l ) { return l.dir === 'in'; } ).slice( -1 )[ 0 ] : null;
+		var fw = /^https?:\/\//.test( th.with ) ? followOf( th.with ) : null;
+		var name = c.name || ( lastIn && lastIn.name ) || ( fw && fw.name ) || '', site = c.site || ( lastIn && lastIn.site ) || ( fw && fw.site_url ) || ( /^https?:\/\//.test( th.with ) ? th.with : '' );
+		if ( ! name && site ) { name = hostOf( site ); }
+		return { name: unent( name ), site: site, guest: c.kind === 'guest' || !! ( lastIn && lastIn.kind === 'guest' ), av: c.avatar || ( fw && fw.avatar_url ) || '', lastIn: lastIn };
+	}
+	function letterWhen( iso ) {
+		var d = new Date( iso );
+		return d.toLocaleDateString( [], { weekday: 'long', day: 'numeric', month: 'long' } ) + ', ' + d.toLocaleTimeString( [], { hour: '2-digit', minute: '2-digit' } );
+	}
+	function threadHead( p, back, title ) {
+		return '<header class="a-head a-lt-head"><a class="a-text-btn" href="' + esc( back ) + '" aria-label="' + esc( '#letters' === back ? __( 'Back to Letters', 'stubli' ) : __( 'Back', 'stubli' ) ) + '">' + icon( 'back', 22 ) + '</a><h1>' + ( p.av ? face( p.av, p.name, 28 ) : '' ) + '<span>' + esc( title ) + ( p.site && ! p.guest && hostOf( p.site ) !== p.name ? '<small class="muted">' + esc( hostOf( p.site ) ) + '</small>' : '' ) + '</span></h1><span></span></header>';
+	}
+	function viewThread( w ) {
+		var th = threadFor( w );
+		renderThread();
+		loadThread( th, renderThread );
 	}
 	function renderThread( scroll ) {
-		var th = lt.thread, c = lt.convs.filter( function ( x ) { return x.with === th.with; } )[ 0 ] || {}, letters = th.letters;
-		var lastIn = letters ? letters.filter( function ( l ) { return l.dir === 'in'; } ).slice( -1 )[ 0 ] : null;
-		var name = c.name || ( lastIn && lastIn.name ) || '', site = c.site || ( lastIn && lastIn.site ) || '', guest = c.kind === 'guest' || ( lastIn && lastIn.kind === 'guest' );
-		var day = '', body = '';
-		if ( ! letters ) {
-			body = '<div class="a-feed-skel" aria-hidden="true"><span style="height:80px"></span><span style="height:80px"></span></div>';
-		} else {
-			body = letters.map( function ( l ) {
-				var d = new Date( l.date ), dl = d.toLocaleDateString( [], { weekday: 'long', day: 'numeric', month: 'long' } ), out = '';
-				if ( dl !== day ) { day = dl; out += '<p class="a-lt-day">' + esc( dl ) + '</p>'; }
-				if ( l.prompt ) { out += '<div class="a-lt-card"><span>' + ( l.dir === 'in' ? __( 'Replying to your card', 'stubli' ) : __( 'Replying to their card', 'stubli' ) ) + '</span><q>' + esc( l.prompt.q ) + ' ' + esc( l.prompt.a ) + '</q></div>'; }
-				return out + '<div class="a-lt-letter ' + ( l.dir === 'out' ? 'is-me' : 'is-them' ) + '"><p>' + esc( l.text ) + '</p><span class="a-lt-t">' + esc( d.toLocaleTimeString( [], { hour: '2-digit', minute: '2-digit' } ) ) + ( l.dir === 'out' && l.state === 'failed' ? ' · ' + __( 'not delivered', 'stubli' ) : '' ) + '</span></div>';
-			} ).join( '' );
-		}
-		var guestNote = guest && lastIn ? guestReply( unent( name ), lastIn ) : '';
+		var th = lt.thread, p = threadWho( th ), letters = th.letters, name = p.name, enc = encodeURIComponent( th.with );
+		// A conversation with no letters yet goes straight to writing the first one.
+		if ( letters && ! letters.length && p.site && ! p.guest && ! th.error ) { location.replace( '#letters/' + enc + '/write' ); return; }
+		var body = ! letters ? '<div class="a-feed-skel" aria-hidden="true"><span style="height:120px"></span><span style="height:120px"></span></div>' : letters.map( function ( l ) {
+			var out = '';
+			if ( l.prompt ) { out += '<div class="a-lt-card"><span>' + ( l.dir === 'in' ? __( 'Replying to your card', 'stubli' ) : __( 'Replying to their card', 'stubli' ) ) + '</span><q>' + esc( l.prompt.q ) + ' ' + esc( l.prompt.a ) + '</q></div>'; }
+			return out + '<article class="a-lt-letter ' + ( l.dir === 'out' ? 'is-me' : 'is-them' ) + '"><p class="a-lt-from"><strong>' + esc( l.dir === 'out' ? __( 'From you', 'stubli' ) : _f( __( 'From %s', 'stubli' ), l.name ? unent( l.name ) : name ) ) + '</strong><span class="muted">' + esc( letterWhen( l.date ) ) + '</span></p><p class="a-lt-text">' + esc( l.text ) + '</p>' +
+				( l.dir === 'out' && l.state === 'failed' ? '<p class="a-lt-failed">' + __( 'Not delivered', 'stubli' ) + '</p>' : '' ) + '</article>';
+		} ).join( '' );
+		var guestNote = p.guest && p.lastIn ? guestReply( name, p.lastIn ) : '';
+		var write = letters && letters.length && p.site && ! p.guest ? '<p class="a-lt-write"><a class="a-btn wide" href="#letters/' + enc + '/write">' + icon( 'pen', 16 ) + __( 'Write back', 'stubli' ) + '</a></p>' : '';
 		// Delete the whole conversation (0.52.2, Celestine 14 Nov): asks once, right here.
 		var del = ! letters || ! letters.length ? '' : th.sure ?
-			'<div class="a-card a-lt-sure" role="group" aria-labelledby="a-lt-sure-h"><p id="a-lt-sure-h"><strong>' + esc( _f( __( 'Delete all letters with %s?', 'stubli' ), unent( name ) ) ) + '</strong> ' +
-				esc( guest ? __( 'You can\'t undo this.', 'stubli' ) : _f( __( 'You can\'t undo this. %s\'s own copies stay with %s.', 'stubli' ), unent( name ), unent( name ) ) ) + '</p>' +
+			'<div class="a-card a-lt-sure" role="group" aria-labelledby="a-lt-sure-h"><p id="a-lt-sure-h"><strong>' + esc( _f( __( 'Delete all letters with %s?', 'stubli' ), name ) ) + '</strong> ' +
+				esc( p.guest ? __( 'You can\'t undo this.', 'stubli' ) : _f( __( 'You can\'t undo this. %s\'s own copies stay with %s.', 'stubli' ), name, name ) ) + '</p>' +
 				'<div class="a-actions"><button type="button" class="a-btn a-danger" data-lt-del-yes' + ( th.deleting ? ' disabled' : '' ) + '>' + ( th.deleting ? __( 'Deleting…', 'stubli' ) : __( 'Delete conversation', 'stubli' ) ) + '</button><button type="button" class="a-btn quiet" data-lt-del-no>' + __( 'Keep it', 'stubli' ) + '</button></div></div>' :
 			'<p class="a-lt-del"><button type="button" class="a-text-btn a-danger-text" data-lt-del>' + icon( 'trash', 16 ) + __( 'Delete this conversation', 'stubli' ) + '</button></p>';
-		root.innerHTML = '<header class="a-head a-lt-head"><a class="a-text-btn" href="#letters" aria-label="' + esc( __( 'Back to Letters', 'stubli' ) ) + '">' + icon( 'back', 22 ) + '</a><h1>' + ( c.avatar ? face( c.avatar, name, 28 ) : '' ) + '<span>' + esc( unent( name ) ) + ( site && ! guest ? '<small class="muted">' + esc( hostOf( site ) ) + '</small>' : '' ) + '</span></h1><span></span></header>' +
-			'<main class="a-main a-lt-thread" id="main">' + body + ( th.error ? '<div class="a-notice" role="alert"><p>' + esc( th.error ) + '</p></div>' : '' ) + guestNote + del + '</main>' +
-			( guest || ! site ? '' : '<div class="a-lt-compose"><label class="sr" for="a-lt-text">' + __( 'Your letter', 'stubli' ) + '</label><textarea id="a-lt-text" class="a-field a-grow" rows="1" maxlength="1000" placeholder="' + esc( __( 'Write a letter…', 'stubli' ) ) + '">' + esc( th.text ) + '</textarea><button type="button" class="a-btn" data-lt-send' + ( th.busy || ! th.text.trim() ? ' disabled' : '' ) + '>' + ( th.busy ? __( 'Sending…', 'stubli' ) : __( 'Send', 'stubli' ) ) + '</button></div>' );
+		root.innerHTML = threadHead( p, '#letters', name ) +
+			'<main class="a-main a-lt-thread" id="main">' + body + ( th.error ? '<div class="a-notice" role="alert"><p>' + esc( th.error ) + '</p></div>' : '' ) + guestNote + write + del + '</main>';
 		if ( scroll ) { window.scrollTo( 0, document.body.scrollHeight ); }
 		var dl = $( '[data-lt-del]' ); if ( dl ) { dl.addEventListener( 'click', function () { th.sure = true; renderThread(); var y = $( '[data-lt-del-no]' ); if ( y ) { y.focus(); } } ); }
 		var dn = $( '[data-lt-del-no]' ); if ( dn ) { dn.addEventListener( 'click', function () { th.sure = false; renderThread(); var z = $( '[data-lt-del]' ); if ( z ) { z.focus(); } } ); }
@@ -1302,28 +1371,50 @@
 			var v = cp.getAttribute( 'data-lt-copy' ), ok = function () { cp.textContent = __( 'Copied', 'stubli' ); };
 			if ( navigator.clipboard && navigator.clipboard.writeText ) { navigator.clipboard.writeText( v ).then( ok, function () {} ); }
 		} ); }
+	}
+	// Writing a letter: a page of its own, "To <name>", with the letter being answered quoted underneath.
+	function viewWrite( w ) {
+		var th = threadFor( w );
+		renderWrite();
+		if ( ! th.letters ) { loadThread( th, function () { if ( $( '#a-lt-text' ) ) { th.text = $( '#a-lt-text' ).value; } renderWrite(); } ); }
+	}
+	function renderWrite() {
+		var th = lt.thread, p = threadWho( th ), letters = th.letters, name = p.name, enc = encodeURIComponent( th.with );
+		var first = letters && ! letters.length, last = letters && letters.length ? letters[ letters.length - 1 ] : null;
+		var intro = first ? '<div class="a-lt-first">' + ( p.av ? face( p.av, name, 56 ) : '' ) + '<p><strong>' + esc( _f( __( 'Write to %s', 'stubli' ), name ) ) + '</strong></p><p class="muted small">' + esc( _f( __( 'Only you two see it. If %s doesn\'t follow you yet, your first letter waits for %s\'s OK.', 'stubli' ), name, name ) ) + '</p></div>' : '';
+		var quote = last ? '<div class="a-lt-quote"><p class="muted small">' + esc( last.dir === 'out' ? _f( __( 'You wrote on %s:', 'stubli' ), letterWhen( last.date ) ) : _f( __( '%1$s wrote on %2$s:', 'stubli' ), name, letterWhen( last.date ) ) ) + '</p><p>' + esc( last.text.length > 600 ? last.text.slice( 0, 600 ) + '…' : last.text ) + '</p></div>' : '';
+		var can = p.site && ! p.guest;
+		root.innerHTML = threadHead( p, first ? '#letters' : '#letters/' + enc, _f( __( 'To %s', 'stubli' ), name ) ) +
+			'<main class="a-main a-lt-writing" id="main">' + intro + ( th.error ? '<div class="a-notice" role="alert"><p>' + esc( th.error ) + '</p></div>' : '' ) +
+			( can ? '<label class="sr" for="a-lt-text">' + __( 'Your letter', 'stubli' ) + '</label><textarea id="a-lt-text" class="a-field" rows="10" maxlength="1000" placeholder="' + esc( _f( __( 'Dear %s,', 'stubli' ), name.split( ' ' )[ 0 ] ) ) + '">' + esc( th.text ) + '</textarea>' +
+				'<div class="a-actions a-lt-send"><button type="button" class="a-btn" data-lt-send' + ( th.busy || ! th.text.trim() ? ' disabled' : '' ) + '>' + ( th.busy ? __( 'Sending…', 'stubli' ) : __( 'Send letter', 'stubli' ) ) + '</button></div>' : '' ) +
+			quote + '</main>';
 		var t = $( '#a-lt-text' ), b = $( '[data-lt-send]' );
 		if ( ! t ) { return; }
-		var fit = function () { t.style.height = 'auto'; t.style.height = Math.min( 160, t.scrollHeight ) + 'px'; }; fit();
-		t.addEventListener( 'input', function () { th.text = t.value; b.disabled = ! th.text.trim() || th.busy; fit(); } );
+		if ( ! th.busy ) { t.focus(); t.setSelectionRange( t.value.length, t.value.length ); }
+		t.addEventListener( 'input', function () { th.text = t.value; b.disabled = ! th.text.trim() || th.busy; } );
 		b.addEventListener( 'click', function () {
 			th.busy = true; th.error = ''; b.disabled = true; b.textContent = __( 'Sending…', 'stubli' );
-			send( 'POST', 'notes/send', { to: site, text: th.text, reply: lastIn ? lastIn.id : 0 } ).then( function () {
+			send( 'POST', 'notes/send', { to: p.site, text: th.text, reply: p.lastIn ? p.lastIn.id : 0 } ).then( function () {
 				th.letters = ( th.letters || [] ).concat( [ { id: 0, dir: 'out', text: th.text, date: new Date().toISOString(), state: 'sent' } ] );
-				th.text = ''; th.busy = false; lt.loaded = false; renderThread( true );
-			}, function ( e ) { th.busy = false; th.error = e.message; renderThread(); } );
+				th.text = ''; th.busy = false; lt.loaded = false; toast( __( 'Letter sent.', 'stubli' ) );
+				location.replace( '#letters/' + enc );
+			}, function ( e ) { th.busy = false; th.error = e.message; renderWrite(); } );
 		} );
 	}
 
 	/* ── Your people: who you follow, and who is a friend (Q44) ── */
-	var pp = { loaded: false, loading: false, list: [], open: false, msg: '' };
+	var pp = { loaded: false, loading: false, list: [], open: false, msg: '', ask: 0, busy: false };
 	function peopleCard() {
 		var list = pp.list || [], shown = pp.open ? list : list.slice( 0, 6 );
 		return ( '<section class="a-card" data-people><h2>' + __( 'Your people', 'stubli' ) ) + helpLink( 'friends-and-privacy/friends-only', __( 'friends only posts', 'stubli' ) ) + '</h2>' +
 			( list.length ? ( '<p class="muted">' + __( 'Tick your friends. They see your posts marked "Friends only", in their own Stubli; nobody else does.', 'stubli' ) + '</p><ul class="a-people">' ) + shown.map( function ( f ) {
 				var host = hostOf( f.site_url ), name = f.name || host;
-				return '<li><span class="a-people-who"><strong>' + esc( name ) + '</strong><small class="muted">' + esc( host ) + ( f.list_name ? ' · ' + esc( f.list_name ) : '' ) + '</small><a class="a-people-lib" href="#library/of/' + f.id + '">' + icon( 'shelf', 14 ) + __( 'Library', 'stubli' ) + '</a></span>' +
-					'<label class="a-friend"><input type="checkbox" data-friend="' + f.id + '"' + ( f.friend ? ' checked' : '' ) + ( '><span>' + __( 'Friend', 'stubli' ) + '</span><span class="sr"> – ' ) + esc( name ) + '</span></label></li>';
+				return '<li><span class="a-people-who"><strong>' + esc( name ) + '</strong><small class="muted">' + esc( host ) + ( f.list_name ? ' · ' + esc( f.list_name ) : '' ) + '</small><span class="a-people-links"><a class="a-people-lib" href="#letters/' + encodeURIComponent( originOf( f.site_url ) ) + '" aria-label="' + esc( _f( __( 'Write to %s', 'stubli' ), name ) ) + '">' + icon( 'mail', 14 ) + __( 'Write', 'stubli' ) + '</a><a class="a-people-lib" href="#library/of/' + f.id + '">' + icon( 'shelf', 14 ) + __( 'Library', 'stubli' ) + '</a>' +
+					'<button type="button" class="a-people-lib a-people-off" data-unfollow-ask="' + f.id + '" aria-expanded="' + ( +pp.ask === +f.id ? 'true' : 'false' ) + '">' + __( 'Unfollow', 'stubli' ) + '<span class="sr"> ' + esc( name ) + '</span></button></span></span>' +
+					'<label class="a-friend"><input type="checkbox" data-friend="' + f.id + '"' + ( f.friend ? ' checked' : '' ) + ( '><span>' + __( 'Friend', 'stubli' ) + '</span><span class="sr"> – ' ) + esc( name ) + '</span></label></li>' +
+					( +pp.ask === +f.id ? '<li class="a-people-ask" data-unfollow-box><p><strong>' + esc( _f( __( 'Unfollow %s?', 'stubli' ), name ) ) + '</strong></p><p class="muted small">' + esc( _f( __( '%s\'s posts leave your Home, and friends only posts stop. Nobody is told.', 'stubli' ), name ) ) + '</p>' +
+						'<div class="a-actions"><button type="button" class="a-btn" data-unfollow="' + f.id + '"' + ( pp.busy ? ' disabled' : '' ) + '>' + ( pp.busy ? __( 'Unfollowing…', 'stubli' ) : __( 'Unfollow', 'stubli' ) ) + '</button><button type="button" class="a-btn quiet" data-unfollow-keep>' + __( 'Keep following', 'stubli' ) + '</button></div></li>' : '' );
 			} ).join( '' ) + '</ul>' + ( list.length > 6 && ! pp.open ? '<button type="button" class="a-btn quiet wide" data-people-all>' + _f( __( 'Show all %s', 'stubli' ), list.length ) + '</button>' : '' ) : ( pp.loaded ? ( '<p class="muted">' + __( 'You don\'t follow anyone yet.', 'stubli' ) + '</p>' ) : '' ) ) +
 			( pp.msg ? '<p class="a-help" role="status">' + esc( pp.msg ) + '</p>' : '' ) +
 			( '<p class="a-label">' + __( 'Follow someone', 'stubli' ) + '</p><p class="muted" style="margin:0 0 8px">' + __( 'Know someone with a Stubli? Type their address.', 'stubli' ) + '</p>' ) + followForm( 'you' ) + '</section>';
@@ -1331,6 +1422,24 @@
 	function redrawPeople() { swap( '[data-people]', peopleCard(), function () { bindPeople(); bindFollow(); } ); }
 	function bindPeople() {
 		var all = $( '[data-people-all]' ); if ( all ) { all.addEventListener( 'click', function () { pp.open = true; redrawPeople(); } ); }
+		$$( '[data-unfollow-ask]' ).forEach( function ( x ) { x.addEventListener( 'click', function () {
+			var id = +x.dataset.unfollowAsk; pp.ask = pp.ask === id ? 0 : id; pp.msg = ''; redrawPeople();
+			var y = $( '[data-unfollow]' ); if ( y ) { y.focus(); }
+		} ); } );
+		var keep = $( '[data-unfollow-keep]' ); if ( keep ) { keep.addEventListener( 'click', function () {
+			var id = pp.ask; pp.ask = 0; redrawPeople(); var back = $( '[data-unfollow-ask="' + id + '"]' ); if ( back ) { back.focus(); }
+		} ); }
+		var go = $( '[data-unfollow]' ); if ( go ) { go.addEventListener( 'click', function () {
+			var id = +go.dataset.unfollow, f = pp.list.filter( function ( x ) { return +x.id === id; } )[ 0 ], name = f ? ( f.name || hostOf( f.site_url ) ) : '';
+			pp.busy = true; redrawPeople();
+			send( 'DELETE', 'follows/' + id, null ).then( function () {
+				pp.list = pp.list.filter( function ( x ) { return +x.id !== id; } );
+				B.friends = pp.list.filter( function ( x ) { return x.friend; } ).length;
+				pp.ask = 0; pp.busy = false; pp.msg = _f( __( 'You no longer follow %s.', 'stubli' ), name ); feed.loaded = false; feed.items = []; feed.page = 1; feed.more = true;
+				if ( /^#discover\/unfollow\//.test( location.hash ) ) { history.replaceState( null, '', '#discover' ); }
+				redrawPeople();
+			}, function ( e ) { pp.busy = false; pp.msg = e.message; redrawPeople(); } );
+		} ); }
 		$$( '[data-friend]' ).forEach( function ( cb ) {
 			cb.addEventListener( 'change', function () {
 				var id = +cb.dataset.friend, on = cb.checked, f = pp.list.filter( function ( x ) { return +x.id === id; } )[ 0 ];
@@ -2040,7 +2149,7 @@
 	function viewDiscover() {
 		renderDiscover();
 		disc.error = '';
-		send( 'GET', 'discover', null ).then( function ( l ) { disc.list = Array.isArray( l ) ? l : []; disc.loaded = true; disc.error = ''; }, function ( e ) { disc.loaded = true; disc.error = ( e && e.message ) || __( 'Couldn\'t load suggestions.', 'stubli' ); } ).then( function () { if ( location.hash === '#discover' ) { renderDiscover(); } } );
+		send( 'GET', 'discover', null ).then( function ( l ) { disc.list = Array.isArray( l ) ? l : []; disc.loaded = true; disc.error = ''; }, function ( e ) { disc.loaded = true; disc.error = ( e && e.message ) || __( 'Couldn\'t load suggestions.', 'stubli' ); } ).then( function () { if ( /^#discover/.test( location.hash ) ) { renderDiscover(); } } );
 	}
 	function viaText( v ) { return v.length > 2 ? _f( __( '%s and %s more', 'stubli' ), v.slice( 0, 2 ).join( ', ' ), v.length - 2 ) : v.length === 2 ? _f( __( '%s and %s', 'stubli' ), v[ 0 ], v[ 1 ] ) : v.join( '' ); }
 	function renderDiscover() {
@@ -2068,13 +2177,13 @@
 			} ).join( '' );
 		}
 		// People: bring friends in, the people you follow, then people they follow.
-		root.innerHTML = '<main class="a-main" id="main">' + topRow() + ( '<h1 class="a-greet">' + __( 'People', 'stubli' ) + '</h1>' ) +
+		root.innerHTML = '<main class="a-main" id="main">' + topRow( '', 'people' ) + ( '<h1 class="a-greet">' + __( 'People', 'stubli' ) + '</h1>' ) +
 			( '<section class="a-card" data-invite-card><h2>' + __( 'Invite a friend', 'stubli' ) ) + helpLink( 'reading-and-following/follow', __( 'following and invites', 'stubli' ) ) + ( '</h2><p class="muted">' + __( 'Send them a link. Once they\'ve set up their own Stubli, you follow each other. Each link works once, for 30 days.', 'stubli' ) + '</p>' ) +
 			( '<div data-invite-out></div><button type="button" class="a-btn" data-invite>' + __( 'Create an invite link', 'stubli' ) + '</button></section>' ) +
 			friendCard() +
 			peopleCard() +
 			( '<h2 class="a-caps" style="margin-top:22px">' + __( 'Discover', 'stubli' ) + '</h2><p class="muted" style="margin:-2px 0 14px">' + __( 'Sites followed by people you follow. No rankings, no algorithm: the newest photos come first.', 'stubli' ) + '</p>' ) +
-			body + '</main>' + bar( 'discover' );
+			body + '</main>' + bar( '' );
 		bindInvite(); bindPeople(); bindFriend();
 		if ( ! pp.loaded && ! pp.loading ) { pp.loading = true; send( 'GET', 'follows', null ).then( function ( r ) { pp.list = Array.isArray( r ) ? r : []; pp.loaded = true; pp.loading = false; if ( $( '[data-people]' ) ) { redrawPeople(); } }, function () { pp.loading = false; } ); }
 		var dr = $( '[data-disc-retry]' ); if ( dr ) { dr.addEventListener( 'click', function () { disc.loaded = false; viewDiscover(); } ); }
@@ -2315,10 +2424,29 @@
 		} );
 	}
 	function accentCss( a ) {
-		if ( ! a || a.key === 'moss' ) { return ''; }
-		return ':root,[data-mode="light"],[data-mode="paper"]{--accent:' + a.hex + ';--accent-ink:' + a.ink + ';--accent-text:' + ( a.key === 'gold' ? '#7d5f16' : a.hex ) + '}[data-mode="dark"]{--accent:' + a.dark + ';--accent-ink:#1c1916;--accent-text:' + a.dark + '}';
+		// Moss too is written out, so switching back to it replaces the colour the page loaded with.
+		if ( ! a ) { return ''; }
+		return ':root,[data-mode="light"],[data-mode="paper"]{--accent:' + a.hex + ';--accent-ink:' + a.ink + ';--accent-text:' + ( a.text || a.hex ) + '}[data-mode="dark"]{--accent:' + a.dark + ';--accent-ink:#1c1916;--accent-text:' + a.dark + '}';
 	}
 	function accentOf( key ) { return su.d.accents.filter( function ( a ) { return a.key === key; } )[ 0 ] || su.d.accents[ 0 ]; }
+	// The named colours, then Any colour (0.57.0, Celestine 22 Nov): the phone's own colour picker. Stubli keeps
+	// text on it readable and says so when it had to darken it (Setup::readable()).
+	function swatches( d, label ) {
+		var own = d.accents.filter( function ( c ) { return c.key === 'custom'; } )[ 0 ], on = d.accent === 'custom';
+		return '<div class="a-swatches" role="radiogroup" aria-labelledby="' + label + '">' + d.accents.filter( function ( c ) { return c.key !== 'custom'; } ).map( function ( c ) {
+			var sel = c.key === d.accent;
+			return '<button type="button" role="radio" aria-checked="' + sel + '" aria-label="' + esc( c.name + ( c.key === 'moss' ? __( ', the Stubli green', 'stubli' ) : '' ) ) + '" data-accent="' + c.key + '" tabindex="' + ( sel ? 0 : -1 ) + '"><span style="background:' + c.hex + '"></span><small>' + esc( c.name ) + '</small></button>';
+		} ).join( '' ) +
+			'<label class="a-any" role="radio" aria-checked="' + on + '" tabindex="' + ( on ? 0 : -1 ) + '"><span class="a-any-dot' + ( own ? '' : ' is-wheel' ) + '"' + ( own ? ' style="background:' + own.hex + '"' : '' ) + '></span><small>' + __( 'Any colour', 'stubli' ) + '</small>' +
+			'<input type="color" class="a-any-in" data-accent-any value="' + esc( own ? own.picked || own.hex : '#4f6a4a' ) + '" aria-label="' + esc( __( 'Pick any colour', 'stubli' ) ) + '"></label></div>' +
+			( on && own && own.adjusted ? '<p class="a-help" role="status">' + __( 'We darkened your colour a little so text on it stays readable.', 'stubli' ) + '</p>' : '' );
+	}
+	function bindAnyColour( save ) {
+		var any = $( '[data-accent-any]' );
+		if ( ! any ) { return; }
+		any.addEventListener( 'change', function () { save( { accent_hex: any.value }, '.a-any' ); } );
+		any.closest( '.a-any' ).addEventListener( 'keydown', function ( e ) { if ( e.key === 'Enter' || e.key === ' ' ) { e.preventDefault(); any.click(); } } );
+	}
 	function applyLook() {
 		var s = document.getElementById( 'stubli-accent' );
 		if ( ! s ) { s = document.createElement( 'style' ); s.id = 'stubli-accent'; document.head.appendChild( s ); }
@@ -3020,10 +3148,7 @@
 		}
 		var d = su.d, a = accentOf( d.accent ), pm = 'light';
 		root.innerHTML = arrangeHead( '#more', __( 'Colour and reading mode', 'stubli' ) ) + '<main class="a-main" id="main">' +
-			'<p class="a-label" id="a-lk-col">' + _f( __( 'Colour: %s', 'stubli' ), esc( a.name ) ) + '</p><div class="a-swatches" role="radiogroup" aria-labelledby="a-lk-col">' + d.accents.map( function ( c ) {
-				var on = c.key === d.accent;
-				return '<button type="button" role="radio" aria-checked="' + on + '" aria-label="' + esc( c.name + ( c.key === 'moss' ? __( ', the Stubli green', 'stubli' ) : '' ) ) + '" data-accent="' + c.key + '" tabindex="' + ( on ? 0 : -1 ) + '"><span style="background:' + ( pm === 'dark' ? c.dark : c.hex ) + '"></span><small>' + esc( c.name ) + '</small></button>';
-			} ).join( '' ) + '</div>' +
+			'<p class="a-label" id="a-lk-col">' + _f( __( 'Colour: %s', 'stubli' ), esc( a.name ) ) + '</p>' + swatches( d, 'a-lk-col' ) +
 			( d.accent === 'gold' && pm !== 'dark' ? ( '<p class="a-help" role="status">' + __( 'Gold is a soft colour, so your tabs blend in a little.', 'stubli' ) + '</p>' ) : '' ) +
 			'<p class="a-label" id="a-lk-mode" style="margin-top:20px">' + __( 'Reading mode', 'stubli' ) + '</p><div class="a-chips" role="radiogroup" aria-labelledby="a-lk-mode">' + [ [ 'light', __( 'Light', 'stubli' ) ], [ 'paper', __( 'Paper', 'stubli' ) ] ].map( function ( m ) {
 				return '<button type="button" class="a-chip" role="radio" aria-checked="' + ( d.mode === m[ 0 ] ) + '" data-mode-pick="' + m[ 0 ] + '">' + ( d.mode === m[ 0 ] ? icon( 'check', 16 ) : '' ) + m[ 1 ] + '</button>';
@@ -3042,6 +3167,7 @@
 				if ( k ) { e.preventDefault(); var nb = sw[ ( i + k + sw.length ) % sw.length ]; save( { accent: nb.dataset.accent }, '[data-accent="' + nb.dataset.accent + '"]' ); }
 			} );
 		} );
+		bindAnyColour( save );
 		$$( '[data-mode-pick]' ).forEach( function ( b ) { b.addEventListener( 'click', function () { save( { mode: b.dataset.modePick }, '[data-mode-pick="' + b.dataset.modePick + '"]' ); } ); } );
 		var ss = $( '[data-lk-season]' );
 		if ( ss ) {
@@ -3156,10 +3282,7 @@
 				'<div class="a-su-pv-head"><span class="a-su-pv-av">' + ( d.avatar ? '<img src="' + esc( d.avatar ) + '" alt="">' : '' ) + '</span><span><strong>' + esc( d.name ) + '</strong><small>' + esc( d.bio || __( 'One line about you', 'stubli' ) ) + '</small></span></div>' +
 				'<div class="a-su-pv-tabs">' + tabs.map( function ( t, i ) { return '<span' + ( i === 0 ? ' class="is-on"' : '' ) + '>' + esc( t ) + '</span>'; } ).join( '' ) + '</div>' +
 				( '<div class="a-su-pv-grid"><span></span><span></span><span></span></div><span class="a-su-pv-btn">' + __( 'Follow', 'stubli' ) + '</span></div>' ) +
-				'<p class="a-label" id="a-su-col">' + _f( __( 'Colour: %s', 'stubli' ), esc( a.name ) ) + '</p><div class="a-swatches" role="radiogroup" aria-labelledby="a-su-col">' + d.accents.map( function ( c ) {
-					var on = c.key === d.accent;
-					return '<button type="button" role="radio" aria-checked="' + on + '" aria-label="' + esc( c.name + ( c.key === 'moss' ? __( ', the Stubli green', 'stubli' ) : '' ) ) + '" data-accent="' + c.key + '" tabindex="' + ( on ? 0 : -1 ) + '"><span style="background:' + ( pm === 'dark' ? c.dark : c.hex ) + '"></span><small>' + esc( c.name ) + '</small></button>';
-				} ).join( '' ) + '</div>' +
+				'<p class="a-label" id="a-su-col">' + _f( __( 'Colour: %s', 'stubli' ), esc( a.name ) ) + '</p>' + swatches( d, 'a-su-col' ) +
 				( d.accent === 'gold' && pm !== 'dark' ? ( '<p class="a-help" role="status">' + __( 'Gold is a soft colour, so your tabs blend in a little.', 'stubli' ) + '</p>' ) : '' ) +
 				( '<p class="a-label" id="a-su-mode">' + __( 'Reading mode', 'stubli' ) + '</p><div class="a-chips" role="radiogroup" aria-labelledby="a-su-mode">' ) + [ [ 'light', __( 'Light', 'stubli' ) ], [ 'paper', __( 'Paper', 'stubli' ) ] ].map( function ( m ) {
 					return '<button type="button" class="a-chip" role="radio" aria-checked="' + ( d.mode === m[ 0 ] ) + '" data-mode-pick="' + m[ 0 ] + '">' + ( d.mode === m[ 0 ] ? icon( 'check', 16 ) : '' ) + m[ 1 ] + '</button>';
@@ -3291,6 +3414,10 @@
 					e.preventDefault(); var nb = sw[ ( i + k + sw.length ) % sw.length ]; d.accent = nb.dataset.accent; renderSetup(); $( '[data-accent="' + d.accent + '"]' ).focus();
 				} );
 			} );
+			// Any colour is saved straight away, so the site can make it readable before the preview shows it.
+			bindAnyColour( function ( change ) {
+				send( 'POST', 'setup', change ).then( function ( nd ) { d.accents = nd.accents; d.accent = 'custom'; renderSetup(); var f = $( '.a-any' ); if ( f ) { f.focus(); } }, function ( e ) { toast( e.message ); } );
+			} );
 			$$( '[data-mode-pick]' ).forEach( function ( b ) { b.addEventListener( 'click', function () { d.mode = b.dataset.modePick; renderSetup(); $( '[data-mode-pick="' + d.mode + '"]' ).focus(); } ); } );
 			$$( '[data-credit-pick]' ).forEach( function ( b ) { b.addEventListener( 'click', function () { d.credit = b.dataset.creditPick === '1'; renderSetup(); $( '[data-credit-pick="' + b.dataset.creditPick + '"]' ).focus(); } ); } );
 			next.addEventListener( 'click', function () {
@@ -3412,16 +3539,20 @@
 		frame.addEventListener( 'wheel', function ( e ) { e.preventDefault(); c.zoom = Math.max( 1, Math.min( 3, c.zoom - e.deltaY * 0.002 ) ); $( '[data-cc-zoom]' ).value = c.zoom; paint(); }, { passive: false } );
 		$( '[data-cc-zoom]' ).addEventListener( 'input', function ( e ) { c.zoom = +e.target.value; paint(); } );
 		$( '[data-cc-rot]' ).addEventListener( 'click', function () { c.rot = ( c.rot + 90 ) % 360; c.x = 0; c.y = 0; paint(); } );
-		$( '[data-cc-cancel]' ).addEventListener( 'click', function () { if ( c.img.close ) { c.img.close(); } ab.cc = null; renderAbout(); } );
-		$( '[data-cc-use]' ).addEventListener( 'click', function ( e ) {
+		$( '[data-cc-cancel]' ).addEventListener( 'click', function () { if ( c.img.close ) { c.img.close(); } ab.cc = null; ab.ccUse = null; renderAbout(); } );
+		// Save at the top uses the open cover too (0.53.3, Celestine 20 Nov: 'Use this' is easy to miss).
+		ab.ccUse = function () {
 			// As sharp as the photo allows inside the frame, at most 1800 × 600.
-			var btn = e.currentTarget, out = document.createElement( 'canvas' ), ow = Math.max( 600, Math.min( 1800, Math.round( W / coverFit( c, W, H ).s ) ) );
+			var btn = $( '[data-cc-use]' ), out = document.createElement( 'canvas' ), ow = Math.max( 600, Math.min( 1800, Math.round( W / coverFit( c, W, H ).s ) ) );
 			out.width = ow; out.height = Math.round( ow / 3 );
 			coverPaint( c, out, W, H, ow / W );
-			btn.disabled = true; btn.textContent = __( 'Uploading…', 'stubli' );
-			toBlob( out, 0.86 ).then( function ( blob ) { var fd = new FormData(); fd.append( 'cover', blob, 'cover-' + Date.now() + '.jpg' ); return send( 'POST', 'setup/cover', fd ); } )
-				.then( function ( r ) { if ( c.img.close ) { c.img.close(); } ab.cc = null; ab.d.cover = r.cover; ab.d.coverSeen = Date.now(); ab.d.coverMsg = __( 'Lovely. It\'s on your page now.', 'stubli' ); me.p = null; renderAbout(); },
-					function ( err ) { btn.disabled = false; btn.textContent = __( 'Use this', 'stubli' ); toast( ( err && err.message ) || __( 'That didn\'t upload. Try again when you\'re ready.', 'stubli' ) ); } );
+			if ( btn ) { btn.disabled = true; btn.textContent = __( 'Uploading…', 'stubli' ); }
+			return toBlob( out, 0.86 ).then( function ( blob ) { var fd = new FormData(); fd.append( 'cover', blob, 'cover-' + Date.now() + '.jpg' ); return send( 'POST', 'setup/cover', fd ); } )
+				.then( function ( r ) { if ( c.img.close ) { c.img.close(); } ab.cc = null; ab.ccUse = null; ab.d.cover = r.cover; ab.d.coverSeen = Date.now(); ab.d.coverMsg = __( 'Lovely. It\'s on your page now.', 'stubli' ); me.p = null; return r; },
+					function ( err ) { var b = $( '[data-cc-use]' ); if ( b ) { b.disabled = false; b.textContent = __( 'Use this', 'stubli' ); } throw new Error( ( err && err.message ) || __( 'That didn\'t upload. Try again when you\'re ready.', 'stubli' ) ); } );
+		};
+		$( '[data-cc-use]' ).addEventListener( 'click', function () {
+			ab.ccUse().then( function () { renderAbout(); }, function ( err ) { toast( err.message ); } );
 		} );
 	}
 	// Cover photo: the middle of the picture at 3:1, at most 1800 × 600, re-drawn

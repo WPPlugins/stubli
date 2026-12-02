@@ -24,7 +24,6 @@
 		root.setAttribute( 'data-mode-pref', pref );
 		document.querySelectorAll( '[data-st-mode]' ).forEach( function ( b ) {
 			var label = ( T.modes && T.modes[ pref ] ) || pref;
-			b.querySelector( '.st-mode-label' ).textContent = label;
 			b.setAttribute( 'aria-label', ( T.readingMode || 'Reading mode' ) + ': ' + label );
 		} );
 	}
@@ -174,8 +173,8 @@
 				window.open( base + '/' + path, '_blank', 'noopener' );
 			} );
 		} );
-		// WordPress.com: ask the address once, then link to that site's own Install
-		// button (no site picker) and notice by itself when Stubli has arrived.
+		// Ask the address once, then link to Stubli on that site's own plugin screen
+		// and notice by itself when Stubli has arrived.
 		var wp = gs.querySelector( '[data-gs-wpcom]' );
 		var siteOf = function ( v ) {
 			v = String( v || '' ).trim();
@@ -205,7 +204,8 @@
 				find.hidden = !! site; found.hidden = ! site;
 				if ( ! site ) { return; }
 				found.querySelector( '[data-gs-host]' ).textContent = site.host;
-				found.querySelector( '[data-gs-add]' ).href = 'https://wordpress.com/plugins/stubli/' + encodeURIComponent( site.host );
+				// Their own address, not wordpress.com: that would open the WordPress or Jetpack app on a phone that has it.
+				found.querySelector( '[data-gs-add]' ).href = site.base + '/wp-admin/plugin-install.php?tab=plugin-information&plugin=stubli';
 				var open = site.base + '/app/' + ( invite ? '?stubli_invite=' + encodeURIComponent( invite.url ) : '' ) + '#setup';
 				found.querySelector( '[data-gs-open]' ).href = open;
 				setState( false );
@@ -214,7 +214,7 @@
 			find.addEventListener( 'submit', function ( e ) {
 				e.preventDefault();
 				var err = find.querySelector( '.st-error' ), s = siteOf( find.addr.value );
-				if ( ! s ) { err.textContent = T.badAddress || 'That doesn\'t look like a web address. Try something like yourname.wordpress.com.'; err.hidden = false; find.addr.focus(); return; }
+				if ( ! s ) { err.textContent = T.badAddress || 'That doesn\'t look like a web address. Try something like yourname.com.'; err.hidden = false; find.addr.focus(); return; }
 				err.hidden = true; site = s; mem.set( 'stubli-gs-site', s.base );
 				gs.querySelectorAll( '[data-gs-site] input[name="addr"]' ).forEach( function ( i ) { i.value = s.host; } );
 				paintSite();
@@ -365,6 +365,85 @@
 		f.title = b.getAttribute( 'aria-label' ) || 'Video';
 		box.replaceChildren( f );
 	} );
+
+	/* "Following" (0.2.136, Celestine 20 Nov: "I followed Tanya but her page doesn't say I'm following").
+	   A Stubli doesn't know who follows it (no follower lists), so this is worked out on the visitor's device only:
+	   - coming back from your own Stubli after following, the link carries ?stubli_following=1, kept on this device;
+	   - if this device remembers your Stubli's address (from "Follow" here before), its public "Sites I follow" list
+	     is read, and this site being on it counts too. Nothing is sent anywhere. */
+	( function () {
+		var box = document.querySelector( '[data-st-follow]' );
+		var key = 'stubli-following';
+		try {
+			var q = new URLSearchParams( location.search );
+			if ( q.get( 'stubli_following' ) === '1' ) {
+				store.set( key, '1' );
+				q.delete( 'stubli_following' );
+				var rest = q.toString();
+				history.replaceState( null, '', location.pathname + ( rest ? '?' + rest : '' ) + location.hash );
+			}
+		} catch ( e ) {}
+		if ( ! box ) { return; }
+		var mark = function () {
+			var pill = box.querySelector( '.st-pill' );
+			if ( ! pill || box.classList.contains( 'is-following' ) ) { return; }
+			box.classList.add( 'is-following' );
+			pill.classList.remove( 'st-pill-primary' );
+			pill.classList.add( 'st-pill-quiet' );
+			var label = pill.querySelector( 'span' );
+			if ( label ) { label.textContent = '✓ ' + box.getAttribute( 'data-following' ); }
+		};
+		if ( store.get( key ) === '1' ) { mark(); return; }
+		var home = store.get( 'stubli-home' );
+		if ( ! home || ! window.fetch ) { return; }
+		var norm = function ( u ) { return String( u || '' ).replace( /^https?:\/\//i, '' ).replace( /^www\./i, '' ).replace( /\/+$/, '' ).toLowerCase(); };
+		var here = norm( box.getAttribute( 'data-site' ) );
+		if ( norm( home ) === here ) { return; }
+		var ctl = window.AbortController ? new AbortController() : null;
+		if ( ctl ) { setTimeout( function () { ctl.abort(); }, 6000 ); }
+		fetch( ( /^(localhost|127\.)/.test( home ) ? 'http://' : 'https://' ) + home.replace( /^https?:\/\//i, '' ) + '/wp-json/stubli/v1/following', { credentials: 'omit', signal: ctl ? ctl.signal : undefined } )
+			.then( function ( r ) { return r.ok ? r.json() : []; } )
+			.then( function ( list ) {
+				if ( Array.isArray( list ) && list.some( function ( f ) { return f && norm( f.url ) === here; } ) ) { store.set( key, '1' ); mark(); }
+			} ).catch( function () {} );
+	} )();
+
+	/* Straight to your own Stubli (0.2.138, Celestine 20 Nov): once this device knows your Stubli, the envelope,
+	   Follow and the other "from your own Stubli" links open your app directly, without the address form.
+	   Coming back with the Back button (your Stubli didn't open?) brings the form back for this visit. */
+	( function () {
+		var ss = { get: function ( k ) { try { return sessionStorage.getItem( k ); } catch ( e ) { return null; } }, set: function ( k, v ) { try { sessionStorage.setItem( k, v ); } catch ( e ) {} } };
+		var nav = ( window.performance && performance.getEntriesByType && performance.getEntriesByType( 'navigation' )[ 0 ] ) || {};
+		var cameBack = function () { if ( ss.get( 'stubli-direct' ) === '1' ) { ss.set( 'stubli-direct', 'off' ); } };
+		if ( nav.type === 'back_forward' ) { cameBack(); } else if ( ss.get( 'stubli-direct' ) === '1' ) { ss.set( 'stubli-direct', '' ); }
+		window.addEventListener( 'pageshow', function ( e ) { if ( e.persisted ) { cameBack(); } } );
+		var homeUrl = function () {
+			var saved = store.get( 'stubli-home' );
+			if ( ! saved || ss.get( 'stubli-direct' ) === 'off' ) { return ''; }
+			var home = ( /^(localhost|127\.)/.test( saved ) ? 'http://' : 'https://' ) + saved.replace( /\/+$/, '' );
+			try { if ( new URL( home ).host === location.host ) { return ''; } } catch ( e ) { return ''; }
+			return home;
+		};
+		document.addEventListener( 'click', function ( e ) {
+			if ( e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) { return; }
+			var a = e.target.closest ? e.target.closest( 'a[data-st-letter], a[href*="/from-your-stubli/"]' ) : null;
+			if ( ! a ) { return; }
+			var home = homeUrl(); if ( ! home ) { return; }
+			var act = '', target = '', p = '';
+			if ( a.hasAttribute( 'data-st-letter' ) ) { act = 'note'; target = a.getAttribute( 'data-st-letter' ); }
+			else {
+				var u; try { u = new URL( a.href ); } catch ( x ) { return; }
+				act = u.searchParams.get( 'do' ) || ''; target = u.searchParams.get( 'url' ) || ''; p = u.searchParams.get( 'p' ) || '';
+				try { if ( /%[0-9a-f]{2}/i.test( target ) ) { target = decodeURIComponent( target ); } } catch ( x ) {}
+			}
+			if ( ! /^(follow|note|comment|sign)$/.test( act ) || ! /^https?:\/\//.test( target ) ) { return; }
+			e.preventDefault();
+			ss.set( 'stubli-direct', '1' );
+			var dest = home + '/app/?act=1&do=' + act + '&url=' + encodeURIComponent( target );
+			if ( p !== '' && p !== '-1' ) { dest += '&p=' + encodeURIComponent( p ); }
+			window.location.href = dest;
+		} );
+	} )();
 
 	/* From your own Stubli: remember the address and go to that site. */
 	document.querySelectorAll( '[data-st-remote]' ).forEach( function ( form ) {

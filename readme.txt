@@ -3,9 +3,9 @@ Contributors: celestinetan
 Donate link: https://buymeacoffee.com/celestinetan
 Tags: photos, photo-sharing, social, indieweb, webmention
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.53.1
+Stable tag: 0.58.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,51 @@ Everything in this plugin is the readable source: the PHP, the app (assets/app/a
 
 == Changelog ==
 
+= 0.58.2 =
+* Unfollow someone: in People, under each person you follow, or from "You're following" when you tap Follow on their page. Nobody is told.
+* A site you follow keeps its current name and picture. If another site's picture no longer loads, the first letter of the name shows instead.
+* Photos of posts in the bin no longer appear in Jetpack's image sitemap.
+
+= 0.58.1 =
+* Ready for WordPress 7.2. Photos added in the WordPress Media Library are turned the right way up again: 7.2 resizes them in the browser, and the full-size photo could stay sideways.
+
+= 0.58.0 =
+* Link in bio: add one link under your bio on Edit page, for your shop, newsletter or website. It also lets Mastodon and similar sites check that the website is yours.
+
+= 0.57.2 =
+* On stubli.app only: feedback copies can go to any address set in Settings → Stubli, which also shows whether the last copy went out. Nothing changes on your own Stubli.
+
+= 0.57.1 =
+* On stubli.app only: each feedback note is also emailed to the Stubli team's inbox, hello@stubli.app, so no note waits unseen. Nothing changes on your own Stubli.
+
+= 0.57.0 =
+* Any colour: besides the five colours, pick your own for buttons and tabs with your phone's colour picker. If it would make text hard to read, Stubli darkens it a little and tells you.
+* Switching back to Moss in the app now shows it straight away.
+
+= 0.56.0 =
+* Letters now look like letters: each one on its own sheet of lined paper, cream for theirs and white for yours, with who wrote it and when. Write back opens a page of its own, with the letter you're answering quoted underneath.
+
+= 0.55.1 =
+* Letters are now written and read in the same font as the rest of the app, which is easier to read on a phone.
+
+= 0.55.0 =
+* Letters now sit in the app's bottom bar, where a new letter is easier to notice. People moved to the top right corner.
+
+= 0.54.0 =
+* Letters are quicker to write: New letter in the app's Letters, and Write next to each person you follow.
+* On someone's page, the envelope, Follow and the other "from your own Stubli" links open your own app straight away once your device knows your Stubli. No address form in between.
+
+= 0.53.3 =
+* Pages no longer jump while they load: the cards about you show as cards straight away, and the reading mode button shows the right name from the start.
+* Sites I follow shows each Stubli's name only, without its address, so long addresses no longer run past the card.
+* Save on Edit page now also keeps a cover photo you've placed but not confirmed with Use this.
+* The top bar no longer shows the site's address. Pages without the profile card get a link back home with the Stubli's name.
+* See it as a visitor: owners can look at their own page the way visitors see it, and write themselves a letter to try Letters.
+
+= 0.53.2 =
+* A Stubli you follow now says "Following" when you visit it, instead of "Follow". It works it out on your own device; the Stubli you visit isn't told.
+* Tapping Follow on a Stubli you already follow says so, instead of asking again.
+
 = 0.53.1 =
 * Your page's top bar no longer shows starter pages you never edited, such as WordPress.com's example About page. Edit one and it shows again.
 * Wording: "leave a tip", and the setup's Say hello says "so Celestine knows you've joined".
@@ -133,23 +178,5 @@ Everything in this plugin is the readable source: the PHP, the app (assets/app/a
 = 0.52.5 =
 * Safety: the "can stubli.app reach your site?" check is now limited per visitor, so one visitor can no longer use it up for everyone.
 
-= 0.52.4 =
-* From your Stubli: when you follow, write to or comment on another Stubli, the screen names that Stubli by its address instead of saying "they".
-
 = 0.52.3 =
 * Behind the scenes: this list now shows the newest changes only, so WordPress.org shows it whole. Every older version is in changelog.txt, in the plugin.
-
-= 0.52.2 =
-* Guest book: one form to sign it or, with Private ticked, to write privately. A way to reach you is now optional.
-* Letters: delete a whole conversation, and reply to people without a Stubli by email, text or call.
-
-= 0.52.1 =
-* Yours to keep: the card in Settings and more now says your Library comes along too, as it has since 0.52.0.
-
-= 0.52.0 =
-* Yours to keep: Download everything and Move to another site now bring your Library too: every book and thing, its cover and note, who has it, Now reading, and your pins and order.
-* Safety: only the site's owner can act as your Stubli. A second account on the same site (an Editor or Author) can no longer follow, send letters or comment in your Stubli's name.
-* Safety: moving a Stubli brings only real photos for your profile picture, cover and journal, and only Stubli's own details on comments.
-* Safety: strangers can no longer use up the limits that keep spam out, so real comments, letters, borrow requests and invites keep getting through. Letters from people you don't follow wait quietly under the envelope instead of buzzing your phone.
-* Safety: a comment always shows the site it really came from, even if its page claims to be someone else.
-* Behind the scenes: Discover checks where another site sends it before following, like WordPress's own safe requests.
